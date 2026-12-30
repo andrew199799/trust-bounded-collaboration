@@ -1,0 +1,163 @@
+"""Trust-Bounded Collaboration Embeddable Kernel (L2, experimental).
+
+Provides a zero-web-framework, domain-agnostic build -> independent review -> rework
+-> Human acceptance -> fail-closed idempotent publish SDK layered cleanly on top of
+the zero-dependency L1 `tbc` evaluation primitive.
+"""
+from __future__ import annotations
+
+__version__ = "1.1.0"
+__maturity__ = "experimental"
+
+from .attachments import (
+    ALLOWED_ATTACHMENT_EXTENSIONS,
+    ALLOWED_ATTACHMENT_ROLES,
+    DEFAULT_MAX_ATTACHMENT_BYTES,
+    AttachmentStore,
+    EphemeralAttachmentStore,
+    compute_artifact_bundle_sha256,
+    normalize_attachment_role,
+)
+from .engine import (
+    ALLOWED_REVIEW_FACTS,
+    DECISION_ALLOWED_FROM,
+    REVIEW_CONTEXT_MAX_CHARS,
+    EventBus,
+    Orchestrator,
+    RolePolicy,
+    compute_review_facts,
+    evaluate_artifact_pk_gate,
+    evaluate_publish_with_tbc_core,
+    summarize_runs_usage,
+)
+from .errors import (
+    AttachmentError,
+    AttachmentIntegrityError,
+    DecisionConflictError,
+    KernelError,
+    PublishDefinitiveError,
+    PublishDefinitiveValueError,
+    PublishUncertainError,
+    RunnerError,
+    StateLockError,
+)
+from .kernel import TBCKernel
+from .models import (
+    AcceptanceUpdateRequest,
+    AttachmentRole,
+    DecisionRequest,
+    DecisionType,
+    IssueSeverity,
+    MissionCreate,
+    PublishAbortRequest,
+    PublishIntentStatus,
+    PublishReconcileRequest,
+    ReviewIssue,
+    ReviewOutput,
+    ReviewVerdict,
+    ReworkReason,
+    RoleConfig,
+    TaskCreate,
+    TaskStatus,
+)
+from .pack import (
+    REVIEW_OUTPUT_JSON_SCHEMA,
+    DomainPack,
+    GeneralPack,
+    PackRegistry,
+    PublishResult,
+    ValidationResult,
+)
+from .runners import (
+    AgentRunner,
+    MockRunner,
+    OpenAICompatibleRunner,
+    RunnerResult,
+    extract_json_object,
+    get_runner,
+    normalize_token_usage,
+    register_runner,
+)
+from .secrets import (
+    EphemeralSecretStore,
+    SecretStore,
+    atomic_private_write,
+    redact_role_config,
+    redact_secret_text,
+    sanitize_role_config_for_storage,
+)
+from .statelock import StateLock
+from .storage import DECISION_CHAIN_GENESIS, SCHEMA_VERSION, Store, compute_decision_hash
+
+__all__ = [
+    "__version__",
+    "__maturity__",
+    "ALLOWED_ATTACHMENT_EXTENSIONS",
+    "ALLOWED_ATTACHMENT_ROLES",
+    "ALLOWED_REVIEW_FACTS",
+    "AcceptanceUpdateRequest",
+    "AgentRunner",
+    "AttachmentError",
+    "AttachmentIntegrityError",
+    "AttachmentRole",
+    "AttachmentStore",
+    "DECISION_ALLOWED_FROM",
+    "DECISION_CHAIN_GENESIS",
+    "DEFAULT_MAX_ATTACHMENT_BYTES",
+    "DecisionConflictError",
+    "DecisionRequest",
+    "DecisionType",
+    "DomainPack",
+    "EphemeralAttachmentStore",
+    "EphemeralSecretStore",
+    "EventBus",
+    "GeneralPack",
+    "IssueSeverity",
+    "KernelError",
+    "MissionCreate",
+    "MockRunner",
+    "OpenAICompatibleRunner",
+    "Orchestrator",
+    "PackRegistry",
+    "PublishAbortRequest",
+    "PublishDefinitiveError",
+    "PublishDefinitiveValueError",
+    "PublishIntentStatus",
+    "PublishReconcileRequest",
+    "PublishResult",
+    "PublishUncertainError",
+    "REVIEW_CONTEXT_MAX_CHARS",
+    "REVIEW_OUTPUT_JSON_SCHEMA",
+    "ReviewIssue",
+    "ReviewOutput",
+    "ReviewVerdict",
+    "ReworkReason",
+    "RoleConfig",
+    "RolePolicy",
+    "RunnerError",
+    "RunnerResult",
+    "SCHEMA_VERSION",
+    "SecretStore",
+    "StateLock",
+    "StateLockError",
+    "Store",
+    "TBCKernel",
+    "TaskCreate",
+    "TaskStatus",
+    "ValidationResult",
+    "atomic_private_write",
+    "compute_artifact_bundle_sha256",
+    "compute_decision_hash",
+    "compute_review_facts",
+    "evaluate_artifact_pk_gate",
+    "evaluate_publish_with_tbc_core",
+    "extract_json_object",
+    "get_runner",
+    "normalize_attachment_role",
+    "normalize_token_usage",
+    "redact_role_config",
+    "redact_secret_text",
+    "register_runner",
+    "sanitize_role_config_for_storage",
+    "summarize_runs_usage",
+]
