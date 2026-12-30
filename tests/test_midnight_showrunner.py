@@ -204,11 +204,14 @@ def test_showrunner_web_server_and_cloudflare_static_hygiene(tmp_path):
     assert "'unsafe-inline'" not in headers_text
     index_html = (web_dir / "index.html").read_text(encoding="utf-8")
     for required_id in (
+        "viewport-fit=cover",
         'id="tbcBrandWrap"',
         'id="tbcLiveDemoBtn"',
         'id="tbcTheaterCard"',
         'id="tbcRelay"',
         'id="receiptSealBtn"',
+        "corner-primary",
+        "corner-secondary",
         "https://github.com/andrew199799/trust-bounded-collaboration",
     ):
         assert required_id in index_html, f"Missing self-speaking TBC element in index.html: {required_id}"
