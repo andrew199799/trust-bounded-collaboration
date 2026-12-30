@@ -245,17 +245,20 @@ git diff --check
 ```
 
 CPython 3.11–3.14 conformance covers golden bytes/digests, contract and example tests,
-and the separate legacy regression suite (127 tests). CI builds wheel/sdist and runs
+the separate legacy regression suite, and additive L0/L2/L3/showcase suites (149 tests). CI builds wheel/sdist and runs
 the shipped current examples against a clean offline wheel install outside the checkout.
 The first-run check reports elapsed time against a ten-minute target.
 
 ## Project status, feedback and participation
 
-The positioning direction is **vNext**; the executable repository contract remains **`1.0.0`**. The reviewed foundation and four runnable
-use cases are merged on `main`. Tagging, GitHub Release and package publication are
-separate Human-controlled steps. This version does not claim production readiness
-for every adopting project. Historical `src/tbao/`, its tests and v0.1 docs
-remain reference material outside the current distribution/API.
+The positioning direction is **vNext**; the repository implements **v1.1.0** with a frozen, zero-dependency **`1.0` L1 Core contract** (`tbc`, `stable`) alongside additive optional tiers documented in [ADR-0001](docs/adr-0001-v1-1-tiered-architecture.md):
+
+- **L0 Method (`method/`, `stable`):** Zero-code project-root templates (`GOVERNANCE_PROFILE.md`, `AGENTS.md`, `PROJECT_MEMORY.md`), operating loop, and adoption walkthroughs.
+- **L1 Core (`tbc`, `stable`, zero runtime dependencies):** Frozen four-function `1.0` exact-action authority / policy / evidence evaluator (`tbc.request.v1` / `tbc.context.v1` / `tbc.receipt.v1`).
+- **L2 Embeddable Kernel (`tbc_kernel`, `pip install -e ".[kernel]"`, `experimental`):** Clean-room, web-framework-free Python workflow kernel bridging Human publish decisions through L1 `tbc.evaluate()` with StateLock, private-ACL SecretStore, content-addressed attachments, optimistic-concurrency version locks, tamper-evident decision hash chain, and fail-closed idempotent publish reconciliation (`examples/kernel_four_pillars_demo.py`).
+- **L3 Local Workbench (`tbc_workbench`, `pip install -e ".[workbench]"`, `experimental`):** Optional loopback-only FastAPI + strict-CSP UI with one-time Bearer auth and SSRF/CLI guardrails, plus the interactive [Midnight Showrunner 2027](examples/midnight_showrunner/README.md) showcase (local Python TBC mode and zero-server Cloudflare static bundle).
+
+Tagging, GitHub Release and package publication remain separate Human-controlled steps. This version does not claim production readiness for every adopting project. Historical `src/tbao/`, its tests and v0.1 docs remain reference material outside the current distribution/API.
 
 Practitioners building one-Human + multiple-AI organizations are invited to contribute real cases, failure modes, counterexamples, places where mature platforms already solve a TBC problem, and alternative organizational mechanisms through the existing repository:
 

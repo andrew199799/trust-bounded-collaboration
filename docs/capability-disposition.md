@@ -51,10 +51,16 @@ over host-owned evidence passed through today's contract. A risk assessment alon
 must never mint authority or bypass required evidence. Local interpretation and
 consequence policy remain with each project.
 
-## Stable executable contract
+## Stable executable contract & 1.1.0 tiered additions
 
-Keep the current API, schemas, CLI, version and runtime dependencies unchanged.
+Keep the L1 `1.0` API, schemas, CLI, and zero-dependency base runtime contract unchanged.
 The [four runnable use cases](../examples/README.md) cover the promised generic
-binding behaviors. No finding requires Core expansion. Revisit extension candidates
-only with public adoption evidence; changes to a frozen boundary need a separate
-Human architecture decision. Do not treat deferred capabilities as delivered features.
+binding behaviors. In `1.1.0` ([ADR-0001](adr-0001-v1-1-tiered-architecture.md)),
+additive optional layers sit strictly above L1 with one-way dependencies
+(`tbc_workbench -> tbc_kernel -> tbc`):
+
+- `method/` (`stable`): zero-code project-root templates and operating checklists.
+- `tbc_kernel` (`[kernel]` extra, `experimental`): embeddable Python governance kernel bridging Human publish decisions through L1 `tbc.evaluate()`.
+- `tbc_workbench` (`[workbench]` extra, `experimental`): optional local loopback inspection & decision UI.
+
+No finding requires L1 Core expansion. Do not treat deferred capabilities as delivered features.
