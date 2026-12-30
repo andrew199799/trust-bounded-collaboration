@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.1.0
+
+Additive, backward-compatible tiered release built on top of the frozen L1 `1.0`
+evaluation contract (`tbc` base install remains zero third-party runtime dependencies).
+Tagging, GitHub Release and package publication remain separate Human-controlled steps.
+
+- **L0 Method (`method/`, `stable`):** Zero-code project-root templates
+  (`GOVERNANCE_PROFILE.md`, `AGENTS.md`, `PROJECT_MEMORY.md`), operating loop,
+  reusable claim/review snippets, and six paper adoption walkthroughs.
+- **L2 Embeddable Kernel (`tbc_kernel`, `[kernel]` extra, `experimental`):**
+  Clean-room, web-framework-free Python SDK (`TBCKernel`, `DomainPack`, `GeneralPack`)
+  implementing build -> independent review -> rework -> Human acceptance -> fail-closed
+  idempotent publish, bridging every Human publish decision through L1 `tbc.evaluate()`
+  to emit deterministic `tbc.receipt.v1` receipts.
+  - Cross-platform single-writer `StateLock`, SQLite WAL storage, startup crash
+    recovery, private-ACL `SecretStore` (zero plaintext in SQLite), and tamper-evident
+    SHA-256 decision hash chain.
+  - Cognitive-independence enforcement, SHA-256 untrusted-data review envelope,
+    fixed-vocabulary deterministic engine facts, context-budget no-truncation guard,
+    and duplicate-SHA256 stagnation circuit-breaker.
+  - Versioned `acceptance_amendments` + optimistic-concurrency locks (`409` on stale
+    bindings), immutable content-addressed `AttachmentStore` with frozen bundle SHA-256,
+    post-review attachment supersession, honest `review_scope` / `unverified_items`,
+    durable `publish_intents` with `UNCERTAIN` pause & `reconcile_publish_receipt()`,
+    and reason-categorized `calibration_summary()`.
+  - Offline zero-key four-pillars demonstration (`examples/kernel_four_pillars_demo.py`).
+  - Interactive New Year's Eve showcase (`examples/midnight_showrunner/`) demonstrating
+    L1/L2/L3 TBC receipts, dual-AI review gates, zero-privilege SHA-256-pinned Worker
+    plugin compilation, WebGL2 linear-HDR rendering, procedural Web Audio orchestra, and
+    zero-server static deployment (`examples/midnight_showrunner/web/`).
+- **L3 Optional Local Workbench (`tbc_workbench`, `[workbench]` extra, `experimental`):**
+  Local loopback FastAPI + SSE + self-contained strict-CSP UI (zero vendored third-party
+  JS) with one-time Bearer token auth, loopback Host guard, HTTP role SSRF/CLI allowlist,
+  and sandboxed authenticated attachment previews.
+- **ADR-0001 (`docs/adr-0001-v1-1-tiered-architecture.md`):** Documents the one-way
+  tiered boundary (`tbc_workbench -> tbc_kernel -> tbc`) and honest maturity labels.
+
 ## 1.0.0
 
 Repository contract changes for `1.0.0` are listed below. Tagging, GitHub Release

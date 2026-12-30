@@ -11,6 +11,8 @@ they print deterministic evaluation receipts and never perform the proposed acti
 | Approval-bound consequential action | `python examples/approval_bound_action.py` | Approved deletion proposal ALLOW; absent approval or changed revision with old Grant DENY. No file is deleted. |
 | Evidence-bound transition/release | `python examples/evidence_bound_transition.py` | Bound current facts ALLOW; missing, stale, failed or mismatched evidence DENY. Changed action invalidates old Policy/evidence. Nothing is released. |
 | Scoped blocker and independent safe work | `python examples/scoped_blocker.py` | Consequential proposal DENY; separately authorized inspection ALLOW. Neither action executes. |
+| Embeddable Kernel four-pillars loop (`[kernel]`, `experimental`) | `python examples/kernel_four_pillars_demo.py` | Offline zero-key demo of acceptance amendment, independent Reviewer catch, stale-tab 409 block, post-review attachment supersession, L1 `tbc.receipt.v1` bridge, and lost-receipt recovery with zero duplicate writes. |
+| Interactive game showcase (repo checkout; `[workbench]`, `experimental` + Cloudflare Pages static bundle) | `python examples/midnight_showrunner/app.py` | [Midnight Showrunner 2027](midnight_showrunner/README.md): New Year's Eve fireworks & drone light show game with real-time Show DSL, zero-privilege Worker sandbox dynamic code compilation, Red-Team "poke holes in it" console, and zero-server Cloudflare Pages deployment (excluded from minimal sdist/wheel). |
 
 The three scripts assert their expected results and emit `simulation=true` with
 named cases. That output wrapper and the scripts' helper functions are examples,

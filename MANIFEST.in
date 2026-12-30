@@ -3,13 +3,24 @@ prune tests
 include tests/test_tbc_contract.py
 include tests/test_tbc_demo.py
 include tests/test_tbc_examples.py
+include tests/test_tbc_method.py
+include tests/test_tbc_kernel_foundation.py
+include tests/test_tbc_kernel_workflow.py
+include tests/test_tbc_workbench.py
+recursive-include src/tbc_workbench/static *
+include method/README.md
+include method/GOVERNANCE_PROFILE.md
+include method/AGENTS.md
+include method/PROJECT_MEMORY.md
 include examples/tbc_integration.py
 include examples/README.md
 include examples/approval_bound_action.py
 include examples/evidence_bound_transition.py
 include examples/scoped_blocker.py
+include examples/kernel_four_pillars_demo.py
 include SECURITY.md
 include CODE_OF_CONDUCT.md
 include CHANGELOG.md
 include README.zh-CN.md
 include docs/capability-disposition.md
+include docs/adr-0001-v1-1-tiered-architecture.md
