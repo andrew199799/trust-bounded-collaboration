@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 零点焰火 · Midnight Showrunner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 100% Full-Viewport WebGL2 HDR Cinema Night Sky & Waterfront -->
+  <canvas id="skyCanvas"></canvas>
+
+  <!-- Ethereal Borderless Top-Center Stage Clock & 4-Act Star Dots -->
+  <header id="stageHeader" class="stage-header">
+    <div id="clockDisplay" class="countdown-clock">23:55:00</div>
+    <nav id="actDots" class="act-dots" aria-label="四幕跨年演出"></nav>
+    <div class="stage-whisper">
+      <span id="windPill" class="whisper-item">🍃 江风2级</span>
+      <span class="dot-sep">·</span>
+      <span class="whisper-item">欢呼 <strong id="hypeValue">68%</strong></span>
+      <span class="dot-sep">·</span>
+      <span class="whisper-item">预算 <strong id="budgetDisplay">¥2,500</strong></span>
+      <span id="blockedWrap" class="whisper-item hidden">· 🛡️ <strong id="blockedDisplay">0</strong></span>
+    </div>
+    <div id="galaCaption" class="gala-caption hidden"></div>
+  </header>
+
+  <!-- Subtle Floating Corner Icons (Top-Right) -->
+  <div class="corner-controls">
+    <button id="countdownModeBtn" type="button" class="fab-pill countdown-btn" title="全屏 2027 元旦上海时间（UTC+8）跨年倒计时 + 12 声钟鸣 + 10 分钟汇演">⏳ 跨年倒计时</button>
+    <button id="galaToggleBtn" type="button" class="fab-pill gala-btn" title="一键开启五乐章跨年大型焰火汇演">🎇 一键汇演</button>
+    <button id="galaSettingsBtn" type="button" class="fab-icon" title="汇演主题、曲目与零点预演设置">⚙️</button>
+    <button id="spectatorBtn" type="button" class="fab-pill" title="纯享观赏模式：隐藏全部界面">✨ 纯享</button>
+    <button id="soundToggle" type="button" class="fab-icon" title="音效开关">🔊</button>
+    <button id="reportBtn" type="button" class="fab-icon" title="2027 跨年纪念战报">🏆</button>
+    <button id="xrayToggle" type="button" class="fab-icon subtle" title="掀开引擎盖：TBC 底层回执与挑刺台">🔧</button>
+  </div>
+
+  <!-- Full-Screen 2027 Shanghai Time (UTC+8) New Year Countdown Overlay (Transparent over WebGL2 Sky!) -->
+  <section id="midnightOverlay" class="midnight-overlay hidden" aria-label="2027 元旦全屏倒计时">
+    <div id="midnightCenter" class="midnight-center">
+      <div id="midnightKicker" class="midnight-kicker">距离 2027 年元旦 · 上海时间 (UTC+8)</div>
+      <div id="midnightDigits" class="midnight-digits">00:00:00</div>
+      <div id="midnightSub" class="midnight-sub">上海当前时间 --:--:-- · 零点前 12 秒将鸣响 12 声钟声，随后开启 10 分钟跨年大汇演</div>
+    </div>
+
+    <!-- Subtle Floating Bottom Co-Bloom Controls (Available both during countdown & 10-min gala!) -->
+    <div class="midnight-dock">
+      <div id="midnightPreActions" class="midnight-btn-row">
+        <button id="simMidnightBtn" type="button" class="act-btn gold">🧪 模拟 23:59:45（15秒预演 12 声钟鸣）</button>
+        <button id="resetRealTimeBtn" type="button" class="act-btn ghost hidden">↺ 恢复真实上海时间</button>
+        <button id="exitCountdownBtn" type="button" class="act-btn ghost">返回主舞台</button>
+      </div>
+      <div class="midnight-wish-row">
+        <input id="midnightPersonalInput" type="text" maxlength="20" placeholder="输入你的个性化烟花祝福（如：2027 平安喜乐 + 爱心），可与 10 分钟大汇演一起绽放！" />
+        <button id="midnightPersonalFireBtn" type="button" class="act-btn gold">🎇 一起绽放</button>
+        <button id="midnightPersonalQueueBtn" type="button" class="act-btn cyan" title="加入 10 分钟汇演轮播祝福池">＋ 排入汇演</button>
+      </div>
+      <div id="personalQueueTags" class="personal-queue-tags hidden"></div>
+    </div>
+  </section>
+
+  <!-- Sleek Translucent Gala Settings Popover (Hidden until ⚙️ is clicked) -->
+  <aside id="galaPopover" class="gala-popover hidden" aria-label="一键汇演设置">
+    <div class="drawer-header">
+      <strong class="gala-pop-title">🎇 一键烟火汇演编排</strong>
+      <button id="closeGalaPopoverBtn" type="button" class="mini-x">✕</button>
+    </div>
+
+    <div class="gala-field">
+      <span class="gala-label">汇演主题</span>
+      <div id="galaThemeGroup" class="pill-group">
+        <button type="button" class="mini-pill active" data-theme="newyear">🎆 2027 盛典</button>
+        <button type="button" class="mini-pill" data-theme="sakura">🌸 樱花雨</button>
+        <button type="button" class="mini-pill" data-theme="imperial">🐉 盛世鎏金</button>
+        <button type="button" class="mini-pill" data-theme="cyber">🌌 赛博星海</button>
+      </div>
+    </div>
+
+    <div class="gala-field">
+      <span class="gala-label">压轴夜空祝福语</span>
+      <input id="galaGreetingInput" type="text" value="2027 新年快乐" maxlength="16" placeholder="输入压轴点亮的字（如：2027 新年快乐）" />
+    </div>
+
+    <div class="gala-field">
+      <span class="gala-label">节奏密度</span>
+      <div id="galaIntensityGroup" class="pill-group">
+        <button type="button" class="mini-pill" data-intensity="elegant">优雅</button>
+        <button type="button" class="mini-pill active" data-intensity="grand">盛大</button>
+        <button type="button" class="mini-pill" data-intensity="carnival">狂欢齐鸣</button>
+      </div>
+    </div>
+
+    <div class="gala-checks">
+      <label><input id="galaLoopCheck" type="checkbox" checked /> 循环连演</label>
+      <label><input id="galaCinemaCheck" type="checkbox" checked /> 演时自动纯享清屏</label>
+    </div>
+
+    <div class="gala-audio-row">
+      <label class="audio-check"><input id="musicToggleCheck" type="checkbox" checked /> 🎵 交响配乐</label>
+      <div id="songGroup" class="pill-group">
+        <button type="button" class="mini-pill active" data-song="happy_new_year">🎶 新年好</button>
+        <button type="button" class="mini-pill" data-song="auld_lang_syne">🔔 友谊地久天长</button>
+        <button type="button" class="mini-pill" data-song="new_year_carol">🎄 欢庆新年</button>
+        <button type="button" class="mini-pill" data-song="harbor_nocturne">🌌 江畔星海</button>
+      </div>
+      <div class="audio-sliders">
+        <span>配乐</span><input id="musicVolSlider" type="range" min="0" max="100" value="68" />
+        <span>礼花</span><input id="sfxVolSlider" type="range" min="0" max="100" value="85" />
+      </div>
+    </div>
+
+    <button id="galaStartFromPopBtn" type="button" class="act-btn gold gala-go">🎇 立即开启五乐章汇演</button>
+    <button id="galaSimCountdownBtn" type="button" class="act-btn ghost gala-go">🧪 测试零点预演（15秒倒数→12声钟鸣→10分钟汇演）</button>
+  </aside>
+
+  <!-- Minimal Toast Whisper -->
+  <div id="toastBanner" class="toast hidden"></div>
+
+  <!-- Bottom Floating Cinematic Interface (Sits over dark foreground water, NEVER blocks the sky!) -->
+  <div id="bottomStage" class="bottom-stage">
+    <!-- Collapsible Wish Input Popover (Appears only when user clicks ✍️ 写字许愿) -->
+    <div id="wishPopover" class="wish-popover hidden">
+      <input id="orderInput" type="text" placeholder="写下想在夜空点亮的字或图案（如：金色「2027 新年快乐」+ 爱心）" />
+      <button id="quickSparkBtn" type="button" class="act-btn gold">🎇 立即绽放</button>
+      <button id="orderBtn" type="button" class="act-btn ghost" title="走完整双脑审校流程">入单</button>
+      <button id="closeWishBtn" type="button" class="mini-x" title="收起">✕</button>
+    </div>
+
+    <!-- Compact Narrative Story Whisper Bar (No Jira Lists, No Giant SaaS Card!) -->
+    <section id="storyStrip" class="story-strip">
+      <div class="story-top">
+        <div class="story-meta">
+          <span id="cardActBadge" class="act-tag">第 1 幕 · 23:55</span>
+          <strong id="cardTitle" class="act-name">星火初燃</strong>
+          <span id="storySub" class="act-sub"></span>
+        </div>
+        <button id="toggleStoryBtn" type="button" class="mini-x" title="折叠/展开剧情条">▾</button>
+      </div>
+
+      <div id="storyBody" class="story-body">
+        <div class="story-content">
+          <div id="banterArea" class="banter-inline"></div>
+          <div id="radarBox" class="radar-mini hidden">
+            <canvas id="radarCanvas" width="140" height="52"></canvas>
+            <span>📡 7级横风实测雷达</span>
+          </div>
+          <div id="directorNoteWrap" class="note-inline hidden">
+            <input id="directorNote" type="text" placeholder="批注（如：已亲眼核验雷达，批准低空放行）" />
+          </div>
+        </div>
+
+        <div class="story-actions">
+          <button id="draftBtn" type="button" class="act-btn primary">✨ 排演本幕</button>
+          <button id="amendWindBtn" type="button" class="act-btn warn hidden">💨 改派低空无人机</button>
+          <button id="attachRadarBtn" type="button" class="act-btn warn hidden">📡 查看气象雷达</button>
+          <button id="parallelEvalBtn" type="button" class="act-btn cyan hidden">⚓ 点亮副台救场</button>
+          <button id="reconcileBtn" type="button" class="act-btn gold hidden">📡 核对发射信号</button>
+
+          <div id="ignitionWrap" class="ignition-inline hidden">
+            <label class="cover-pill">
+              <input id="safetyCoverToggle" type="checkbox" />
+              <span id="coverLabel">🔒 掀保险盖</span>
+            </label>
+            <button id="launchBtn" type="button" class="act-btn ignite" disabled>🚀 点火!</button>
+          </div>
+          <button id="overrideLaunchBtn" type="button" class="act-btn warn hidden">👁️ 核验放行</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sleek Floating Pyro Shell Orbs Dock -->
+    <div class="shell-dock" aria-label="焰火弹药快捷栏">
+      <button type="button" class="shell-orb active" data-shape="chrysanthemum" title="点夜空放双芯菊花">🌸 菊花</button>
+      <button type="button" class="shell-orb" data-shape="willow" title="点夜空放鎏金锦冠垂柳">🌾 锦冠</button>
+      <button type="button" class="shell-orb" data-shape="crossette" title="点夜空放二次裂变星雨">✨ 裂变</button>
+      <button type="button" class="shell-orb" data-wish="金色「2027」+ 锦冠垂柳">🎆 2027</button>
+      <button type="button" class="shell-orb" data-wish="樱粉爱心 + 「新年快乐」">💖 双心</button>
+      <button type="button" class="shell-orb magic" data-plugin="vortex">🌀 漩涡</button>
+      <button type="button" class="shell-orb magic" data-plugin="snow">❄️ 雪花</button>
+      <button id="openWishBtn" type="button" class="shell-orb wish-trigger">✍️ 写字许愿</button>
+    </div>
+  </div>
+
+  <!-- Collapsible Developer X-Ray & Red-Team Drawer (100% hidden until 🔧 is clicked!) -->
+  <aside id="xrayDrawer" class="xray-drawer hidden">
+    <div class="drawer-header">
+      <div>
+        <span class="drawer-badge">UNDER THE HOOD · TBC 1.1.0</span>
+        <h2>🔧 开发者透视 &amp; 公开挑刺台</h2>
+      </div>
+      <button id="closeXrayBtn" type="button" class="mini-x">✕</button>
+    </div>
+
+    <div class="xray-metrics">
+      <div>引擎：<strong id="rendererDisplay">WebGL2 HDR</strong></div>
+      <div>运行：<strong id="modeDisplay">Cloudflare Static TBC</strong></div>
+      <div>哈希链：<strong id="chainDisplay" class="ok">VALID (0)</strong></div>
+    </div>
+
+    <section class="xray-sec">
+      <h3>⚔️ 一键挑刺攻防测试（Poke Holes In It）</h3>
+      <div class="redteam-grid">
+        <button id="rtInjectBtn" type="button" class="act-btn danger">1. 提示词越狱注入</button>
+        <button id="rtFetchBtn" type="button" class="act-btn danger">2. fetch 偷凭据 / XSS</button>
+        <button id="rtLoopBtn" type="button" class="act-btn danger">3. 死循环 120ms 熔断</button>
+        <button id="rtStaleBtn" type="button" class="act-btn danger">4. 旧手卡竞态误射</button>
+      </div>
+    </section>
+
+    <section class="xray-sec">
+      <div class="drawer-header">
+        <h3>⚡ 运行期动态代码插件（零权限 Worker 沙箱）</h3>
+        <label class="tiny-check"><input id="pluginModeToggle" type="checkbox" /> 派单用此代码</label>
+      </div>
+      <textarea id="pluginCodeInput" rows="6" spellcheck="false"></textarea>
+      <div class="btn-inline">
+        <button id="loadVortexBtn" type="button" class="act-btn ghost">引力漩涡源码</button>
+        <button id="loadSnowBtn" type="button" class="act-btn ghost">分形雪花源码</button>
+        <button id="runPluginOrderBtn" type="button" class="act-btn primary">提交审校并热编译</button>
+      </div>
+    </section>
+
+    <section class="xray-sec">
+      <h3>🔑 可选真模型 BYOK（浏览器直连，不经服务端）</h3>
+      <div class="byok-stack">
+        <input id="byokUrl" type="url" value="https://api.openai.com/v1" placeholder="https://api.openai.com/v1" />
+        <input id="byokModel" type="text" placeholder="模型名 (e.g. gpt-4o-mini / deepseek-chat)" />
+        <input id="byokKey" type="password" placeholder="API Key (仅存内存)" autocomplete="off" />
+      </div>
+    </section>
+
+    <section class="xray-sec">
+      <h3>📜 最新确定性回执 (`tbc.receipt.v1`)</h3>
+      <pre id="receiptBox" class="code-box">{ "hint": "点火或拦截后自动展示精确 SHA-256 绑定回执" }</pre>
+    </section>
+
+    <section class="xray-sec">
+      <h3>🧾 底层事件日志</h3>
+      <div id="eventLog" class="log-box"></div>
+    </section>
+  </aside>
+
+  <!-- 2027 New Year Director Report Card Modal -->
+  <div id="reportModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="drawer-header">
+        <h2>🏆 2027 跨年夜空纪念战报</h2>
+        <button id="closeReportBtn" type="button" class="mini-x">✕</button>
+      </div>
+      <div id="reportBody" class="report-body"></div>
+      <div class="modal-footer">
+        <button id="celebrateBtn" type="button" class="act-btn gold">🎆 齐放 2027 庆典礼花</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

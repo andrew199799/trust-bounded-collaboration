@@ -220,14 +220,20 @@ python tests/check_distribution.py
 git diff --check
 ```
 
-CPython 3.11–3.14 一致性验证涵盖固定字节与摘要、契约和示例测试，以及独立的历史回归测试，共 127 项。
+CPython 3.11–3.14 一致性验证涵盖固定字节与摘要、契约和示例测试、独立的历史回归测试以及 L0/L2/L3 与示例测试，共 152 项。
 CI 构建 wheel／sdist，并在检出目录之外，用干净离线安装的 wheel 运行分发包中的当前示例。
 首次运行检查会报告耗时，目标为十分钟以内。
 
 ## 项目状态、反馈与参与
 
-定位升级使用 **vNext**；仓库可执行契约仍为 **`1.0.0`**。已复核的基础实现和四个可运行用例已合入 `main`。
-创建标签、GitHub Release 和软件包发布是分别由人工控制的步骤。本版本不代表每个接入项目都已具备生产就绪条件。
+定位方向为 **vNext**；当前仓库实现 **`1.1.0`** 分层架构：冻结且零第三方依赖的 **`1.0` L1 Core 评估契约**（`tbc`，`stable`）保持完全兼容，并按 [ADR-0001](docs/adr-0001-v1-1-tiered-architecture.md) 增量提供可选分层能力：
+
+- **L0 方法论模板（`method/`，`stable`）**：零代码项目根模板（`GOVERNANCE_PROFILE.md`、`AGENTS.md`、`PROJECT_MEMORY.md`）与采用演练手册。
+- **L1 核心评估器（`tbc`，`stable`，零运行时依赖）**：保持冻结的四函数 `1.0` 确切动作权威／策略／证据评估契约。
+- **L2 可嵌入治理内核（`tbc_kernel`，`pip install -e ".[kernel]"`，`experimental`）**：不绑定 Web 框架的纯净 Python 工作流内核，将人类发布决策桥接至 L1 `tbc.evaluate()`，提供单写锁、私有权限密钥库、内容寻址附件、乐观并发版本锁、防篡改决策哈希链与幂等发布核对（见 `examples/kernel_four_pillars_demo.py`）。
+- **L3 可选本地工作台（`tbc_workbench`，`pip install -e ".[workbench]"`，`experimental`）**：仅限本机回环的 FastAPI + 严格 CSP 工作台界面（每次启动生成的进程级 Bearer 鉴权与 SSRF/CLI 白名单），并附带可交互展示示例 [Midnight Showrunner 2027](examples/midnight_showrunner/README.md)（支持本机 Python TBC 全链路与零服务端 Cloudflare 静态发布）。
+
+创建标签、GitHub Release 和软件包发布仍由人工分别控制。本版本不代表每个接入项目都已具备生产就绪条件。
 历史 `src/tbao/`、其测试及 v0.1 文档保留为参考材料，不属于当前分发包或 API。
 
 欢迎正在构建“一个 Human + 多个 AI”组织的实践者，通过现有仓库贡献真实案例、失败模式、反例、成熟平台已解决相关问题的经验，以及其他组织机制：

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TBC Workbench (Experimental)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>TBC Workbench <span class="badge">experimental</span></h1>
+      <p class="subtitle">Human defines meaning; AI builds order. Local loopback review surface.</p>
+    </div>
+    <div class="auth-bar">
+      <input id="tokenInput" type="password" placeholder="Bearer token" autocomplete="off" />
+      <button id="connectBtn" type="button">Connect</button>
+      <span id="chainBadge" class="badge muted">Chain: unchecked</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Decision Queue</h2>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <div id="queueList" class="queue-list"></div>
+    </section>
+
+    <section class="panel detail-panel">
+      <h2>Task Inspector</h2>
+      <div id="detailEmpty" class="muted">Select a task from the queue to inspect revision scope, unverified items, and TBC receipts.</div>
+      <div id="detailBody" class="hidden">
+        <div id="metaGrid" class="meta-grid"></div>
+        <div id="unverifiedBox" class="alert hidden"></div>
+        <div id="intentBox" class="alert warn hidden"></div>
+        <h3>Latest Artifact</h3>
+        <pre id="artifactContent" class="code-box"></pre>
+        <h3>Human Actions</h3>
+        <div class="actions">
+          <input id="actorInput" type="text" value="Human Reviewer" placeholder="Actor name" />
+          <input id="noteInput" type="text" placeholder="Approval / rework / amendment note" />
+          <select id="reasonSelect">
+            <option value="defect">Rework reason: defect</option>
+            <option value="requirement_change">Rework reason: requirement_change</option>
+            <option value="preference">Rework reason: preference</option>
+            <option value="unknown">Rework reason: unknown</option>
+          </select>
+        </div>
+        <div class="action-buttons">
+          <button id="approveBtn" type="button" class="primary">Approve &amp; Publish</button>
+          <button id="overrideBtn" type="button" class="warn-btn">Explicit Override Publish</button>
+          <button id="reworkBtn" type="button">Request Rework</button>
+          <button id="amendBtn" type="button">Amend Acceptance</button>
+          <button id="reconcileBtn" type="button" class="hidden">Reconcile Receipt</button>
+        </div>
+        <p id="statusMsg" class="status-msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

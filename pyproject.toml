@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trust-bounded-collaboration"
-version = "1.0.0"
-description = "Pure exact-action evaluation with bound unsigned receipts"
+version = "1.1.0"
+description = "Trust-bounded Human-AI collaboration: zero-dependency exact-action evaluation core with optional embeddable kernel and local workbench"
 readme = "README.md"
 requires-python = ">=3.11,<3.15"
 license = "MIT"
@@ -20,17 +20,33 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
 ]
 
+[project.optional-dependencies]
+kernel = [
+  "pydantic>=2.9.0,<3.0.0",
+  "httpx>=0.28.0,<1.0.0",
+]
+workbench = [
+  "pydantic>=2.9.0,<3.0.0",
+  "httpx>=0.28.0,<1.0.0",
+  "fastapi>=0.115.0,<1.0.0",
+  "uvicorn>=0.32.0,<1.0.0",
+]
+
 [project.urls]
 Repository = "https://github.com/andrew199799/trust-bounded-collaboration"
 Issues = "https://github.com/andrew199799/trust-bounded-collaboration/issues"
 
 [project.scripts]
 tbc = "tbc.__main__:main"
+tbc-workbench = "tbc_workbench.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["tbc", "tbc.*"]
+include = ["tbc", "tbc.*", "tbc_kernel", "tbc_kernel.*", "tbc_workbench", "tbc_workbench.*"]
 namespaces = false
+
+[tool.setuptools.package-data]
+tbc_workbench = ["static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
