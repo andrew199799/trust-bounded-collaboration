@@ -2,9 +2,13 @@
 
 [English](README.md)
 
-**一个 Human，多个 AI，真正做事；人的意义始终拥有最终指挥权。**
+> **人负责意义，AI 构建秩序。**
+>
+> **Trust-Bounded Collaboration（TBC）是一套帮助人类在 AI 高度参与的工作中，持续掌握目标、判断、证据和行动后果的协作机制——保护人的意义主权，不被 Agent 的执行冲动覆盖。**
 
-**Trust-Bounded Collaboration（TBC）是一个面向 AI-native Individual Organization 的开放实践与参考项目。**
+![Trust-Bounded Collaboration (TBC) 核心概念图](docs/assets/tbc-concept-overview.svg)
+
+作为面向 AI 原生个人组织（AI-native Individual Organization）的开放实践与参考项目，TBC 不限制智能的生长，只限制权力的失控。
 
 TBC 探索一个人和多个 AI Agent 如何长期组成一个真正能够工作的“小型组织”，共同完成研究、产品、工程、测试、发布和运营，同时避免越来越强的 AI 能力悄然取代人的目标、判断和最终后果权威。
 
@@ -28,7 +32,22 @@ TBC 关注一个更长久的问题：**当 AI 能完成越来越多的工作，�
 
 协作知识能否跨模型、供应商、运行时和语言变化而持续有用，是研究方向，不是已实现的可移植能力。
 
-阅读 [vNext 定位、能力图与五个实践案例](https://github.com/andrew199799/trust-bounded-collaboration/blob/main/docs/vnext-positioning.zh-en.md)，或[运行 1.0 评估器](#快速开始)。
+阅读 [vNext 定位、能力图与五个实践案例](https://github.com/andrew199799/trust-bounded-collaboration/blob/main/docs/vnext-positioning.zh-en.md)、[运行 1.0 评估器](#快速开始)，或直接体验交互式实战示例 [Midnight Showrunner 2027（零点焰火剧场）](examples/midnight_showrunner/README.md)。
+
+## 30 秒直观看懂 TBC：Midnight Showrunner 2027
+
+![Midnight Showrunner 2027 — TBC 交互式跨年焰火剧场实景](docs/assets/midnight-showrunner-showcase.png)
+
+好产品自己会说话。仓库内置的跨年焰火剧场 [**Midnight Showrunner 2027**](examples/midnight_showrunner/README.md)（`examples/midnight_showrunner/`）直观展示了**在 TBC 架构加持下，人与多个 AI 协作交付应用如何同时做到「快、高效、安全、高度个性化」**——你作为总导演把控意义与最终点火权，由编排 AI 与独立复核 AI 分工维系秩序（点击左上角 **`🛡️ 7秒看懂 TBC：AI 越狱被拦`** 可即刻实景体验）：
+
+| TBC 交付价值 | 烟火剧场里的直观体验 | 对应的 TBC 底层秩序机制 |
+| --- | --- | --- |
+| **快（Fast）** | 零构建即开即演；主台受阻时副台游船照样先亮灯，局部阻塞不拖垮全局 | 局部阻塞隔离（Scoped Blocker）与零外部依赖交付边界 |
+| **高效（Efficient）** | 人不必盯死每一步微操作，一键五乐章汇演与 10 分钟元旦大秀自动排演，人只握关键点火权 | `Human-in-command, not Human-in-every-loop` 分工与单写状态锁 |
+| **安全（Safe）** | 7 级横风越狱注入当场拦下（实弹 0 发）；旧窗口防误射；零点超时零双发 | 独立复核 + `tbc.evaluate()` 确切 SHA-256 绑定、`409` 版本锁与 `UNCERTAIN` 核对 |
+| **高度个性化（Personalized）** | 任意中文祝福/图案与大汇演同屏共放，甚至运行期实时编写、热编译专属粒子特效代码 | 零权限孤立源 Worker 沙箱（`connect-src 'none'`、SHA-256 固定 CSP、120ms 熔断） |
+
+支持两种运行方式：本地安装 `pip install -e ".[workbench]"` 后运行 `python examples/midnight_showrunner/app.py` 体验完整 Python `tbc` + `tbc_kernel` + `tbc_workbench` 全链路；或直接将零构建的 `examples/midnight_showrunner/web/` 静态目录部署到 Cloudflare Pages / Workers Static Assets（浏览器内 WebCrypto 独立运行真实 TBC 评估与哈希链校验）。
 
 ## 这样的组织要解决什么问题
 

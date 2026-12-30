@@ -370,7 +370,7 @@ export class FireworksCanvas {
       fire(15.3, { x: 0.78, y: 0.30, shape: "chrysanthemum", colors: p(1).primary, shiftColor: p(3).shift, particles: 320 }, 2);
 
       // Movement 4: Live Zero-Privilege Worker Sandbox Special Effects (17.8s - 23.0s)
-      stage(17.8, activeTheme === "cyber" ? "第四乐章 · 沙箱双特效热编译" : "第四乐章 · 引力漩涡光影秀", 0.86);
+      stage(17.8, activeTheme === "cyber" ? "第四乐章 · TBC 零权限沙箱双特效热编译" : "第四乐章 · TBC 零权限沙箱引力漩涡", 0.86);
       scheduleAt(18.0, () => {
         if (onPlugin) onPlugin(activeTheme === "sakura" ? "snow" : "vortex");
       });

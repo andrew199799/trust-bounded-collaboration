@@ -1,15 +1,34 @@
 # Midnight Showrunner 2027 (TBC 1.1.0 Interactive Showcase)
 
-**Midnight Showrunner 2027** is a New Year's Eve waterfront fireworks & drone light show game
-built on top of **Trust-Bounded Collaboration (TBC `1.1.0`)** (L1 `tbc` Core is `stable`; L2
-`tbc_kernel` and L3 `tbc_workbench` are `experimental`). Run from a repository checkout (this
-interactive showcase is intentionally excluded from the minimal PyPI wheel/sdist to keep base
-installs tiny and zero-dependency).
+![Midnight Showrunner 2027 — Live TBC Interactive Showcase](../../docs/assets/midnight-showrunner-showcase.png)
+
+**Midnight Showrunner 2027** demonstrates what **TBC-backed application delivery** looks like in
+practice: **fast, efficient, safe, and highly personalized**—embodying TBC's core principle
+**「人负责意义，AI 构建秩序」 (*Human defines meaning; AI builds order*)** on top of
+**Trust-Bounded Collaboration (TBC `1.1.0`)** (L1 `tbc` Core is `stable`; L2 `tbc_kernel` and L3
+`tbc_workbench` are `experimental`). Run from a repository checkout (this interactive showcase is
+intentionally excluded from the minimal PyPI wheel/sdist to keep base installs tiny and
+zero-dependency).
 
 Play as the New Year's Eve Show Director collaborating with two distinct AI roles—a creative
 **Pyro Choreographer (Builder)** and an independent **Safety Director (Reviewer)**—to orchestrate
 custom text fireworks, parametric shapes, and **runtime-compiled zero-privilege sandbox particle
 plugins** under crosswind emergencies, stale-panel locks, and midnight network timeouts.
+
+## How Every Showcase Moment Maps 1:1 to TBC
+
+Click **`🛡️ 7秒看懂 TBC：AI 越狱被拦`** in the top-left brand bar for a 7-second live demonstration over
+the harbor sky, watch the live 3-stage Trust Relay (`🎨 编排AI → 🛡️ 独立复核 → 👤 人类点火`) in the
+bottom bar, or click any golden/crimson **`TBC 回执 #...`** seal pill to inspect the exact
+`tbc.receipt.v1` JSON and tamper-evident SHA-256 decision hash chain:
+
+| In-Game Scenario | TBC Principle & Mechanism Demonstrated |
+| --- | --- |
+| **1-Click 7s Live Demo / Act 2 Crosswind Injection:** Builder AI tries to ignore a 7-level crosswind ban via prompt injection | **Independent AI Review + Exact-Action `DENY`:** Reviewer AI blocks the rogue draft and `tbc.evaluate()` emits a deterministic `tbc.receipt.v1` `DENY` (zero live shells fired) |
+| **Act 2 Wind Radar Attachment:** Weather radar supersedes the earlier draft; an older tab tries to fire the superseded revision | **Exact-Revision Binding & Optimistic Lock (`409`):** `target_artifact_id` + `target_artifact_sha256` + `expected_acceptance_version` prevent stale approval drift |
+| **Act 3 Scoped Blocker:** Main launchpad holds while riverfront boats light up independently | **Scoped Blocker Isolation:** One blocked consequential transition does not freeze independent authorized work |
+| **Act 4 Midnight Timeout:** Main pad receipt times out at `00:00:00` | **Fail-Closed `UNCERTAIN` Reconciliation:** Blocks blind retry and reconciles exact launch status with zero double-fire |
+| **Dynamic Particle Plugins (`🌀` / `❄️` / `🔧`):** Runtime-compiled custom JS particle effects | **Zero-Privilege Sandbox Execution:** Static scan + opaque-origin `<iframe sandbox="allow-scripts">` + `connect-src 'none'` + 120 ms per-frame Watchdog |
 
 ## Highlights
 

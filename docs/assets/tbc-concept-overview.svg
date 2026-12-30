@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="tbcTitle tbcDesc">
+  <title id="tbcTitle">Trust-Bounded Collaboration (TBC) Concept Overview</title>
+  <desc id="tbcDesc">One Human collaborating with multiple independent AIs through an exact-action SHA-256 trust gate and verifiable receipt chain, applied to both software engineering and the Midnight Showrunner 2027 showcase.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050918" />
+      <stop offset="52%" stop-color="#0a132c" />
+      <stop offset="100%" stop-color="#060c1f" />
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="50%" cy="0%" r="65%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="85%" cy="100%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldPill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="gateBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0.85" />
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fde68a" />
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7dd3fc" />
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fb7185" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4ade80" />
+    </marker>
+  </defs>
+
+  <!-- Outer Dark-Glass Canvas (Crisp in both GitHub Light and Dark modes) -->
+  <rect x="0" y="0" width="1200" height="660" rx="22" fill="url(#bgGrad)" />
+  <rect x="0" y="0" width="1200" height="660" rx="22" fill="url(#goldGlow)" />
+  <rect x="0" y="0" width="1200" height="660" rx="22" fill="url(#cyanGlow)" />
+  <rect x="1" y="1" width="1198" height="658" rx="21" fill="none" stroke="#334155" stroke-opacity="0.55" stroke-width="1.5" />
+
+  <!-- Subtle Starfield Accents -->
+  <g fill="#e2e8f0" opacity="0.35">
+    <circle cx="96" cy="48" r="1.4" />
+    <circle cx="215" cy="72" r="1.1" />
+    <circle cx="1065" cy="54" r="1.5" />
+    <circle cx="1125" cy="96" r="1.2" />
+    <circle cx="980" cy="40" r="1.0" />
+    <circle cx="144" cy="112" r="1.0" />
+  </g>
+
+  <!-- Header -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="44" y="34" width="66" height="30" rx="15" fill="url(#goldPill)" />
+    <text x="77" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#050816" letter-spacing="1.2">TBC</text>
+    <text x="124" y="55" font-size="23" font-weight="700" fill="#fffbeb" letter-spacing="0.4">Trust-Bounded Collaboration</text>
+    <text x="44" y="85" font-size="15.5" font-weight="700" fill="#fde68a">Human defines meaning; AI builds order.</text>
+    <text x="44" y="114" font-size="13.5" fill="#cbd5e1"><tspan font-weight="700" fill="#fffbeb">人负责意义，AI 构建秩序</tspan> · 保护人的意义主权，不被 Agent 的执行冲动覆盖（不限制智能生长，只限制权力失控）</text>
+
+    <!-- Top-Right Tier Badges -->
+    <g transform="translate(812, 38)">
+      <rect x="0" y="0" width="344" height="58" rx="14" fill="#0f172a" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.28" />
+      <text x="16" y="23" font-size="11.5" font-weight="700" fill="#7dd3fc" letter-spacing="0.6">TIERED ARCHITECTURE · v1.1.0</text>
+      <text x="16" y="44" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#e2e8f0">L0 Method · L1 Core (0-dep) · L2 Kernel · L3 UI</text>
+    </g>
+  </g>
+
+  <!-- Main 4-Stage Trust Relay Row -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- Card 1: Human Meaning & Command -->
+    <g transform="translate(44, 152)">
+      <rect x="0" y="0" width="244" height="236" rx="18" fill="#0f172a" fill-opacity="0.82" stroke="#fde68a" stroke-opacity="0.52" stroke-width="1.5" />
+      <rect x="16" y="16" width="112" height="24" rx="12" fill="#f59e0b" fill-opacity="0.2" stroke="#fde68a" stroke-opacity="0.45" />
+      <text x="72" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#fde68a">STEP 1 · COMMAND</text>
+      <text x="16" y="68" font-size="18" font-weight="700" fill="#fffbeb">👤 Human Director</text>
+      <text x="16" y="90" font-size="13" fill="#fde68a">人类意图与终极后果权</text>
+      <line x1="16" y1="106" x2="228" y2="106" stroke="#334155" stroke-opacity="0.6" />
+      <text x="16" y="130" font-size="12.5" fill="#e2e8f0">• Defines goal &amp; acceptance</text>
+      <text x="16" y="152" font-size="12.5" fill="#e2e8f0">• Amends rules mid-flight</text>
+      <text x="16" y="174" font-size="12.5" fill="#e2e8f0">• Holds exact ignition /</text>
+      <text x="26" y="192" font-size="12.5" fill="#e2e8f0">merge authority</text>
+      <text x="16" y="218" font-size="11.5" fill="#94a3b8">Human-in-command, not micromanaging</text>
+    </g>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="292" y1="268" x2="328" y2="268" stroke="#fde68a" stroke-width="2.2" marker-end="url(#arrowGold)" />
+
+    <!-- Card 2: Builder AI -->
+    <g transform="translate(334, 152)">
+      <rect x="0" y="0" width="244" height="236" rx="18" fill="#0f172a" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.5" />
+      <rect x="16" y="16" width="112" height="24" rx="12" fill="#0284c7" fill-opacity="0.25" stroke="#7dd3fc" stroke-opacity="0.45" />
+      <text x="72" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">STEP 2 · PROPOSE</text>
+      <text x="16" y="68" font-size="18" font-weight="700" fill="#f8fafc">🎨 Builder AI</text>
+      <text x="16" y="90" font-size="13" fill="#7dd3fc">编排与创造力执行</text>
+      <line x1="16" y1="106" x2="228" y2="106" stroke="#334155" stroke-opacity="0.6" />
+      <text x="16" y="130" font-size="12.5" fill="#e2e8f0">• Drafts code, PRs &amp; shows</text>
+      <text x="16" y="152" font-size="12.5" fill="#e2e8f0">• Compiles sandbox effects</text>
+      <text x="16" y="174" font-size="12.5" fill="#e2e8f0">• Proposes bounded revisions</text>
+      <text x="16" y="218" font-size="11.5" fill="#94a3b8">Capability ≠ Execution Authority</text>
+    </g>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="582" y1="268" x2="618" y2="268" stroke="#7dd3fc" stroke-width="2.2" marker-end="url(#arrowCyan)" />
+
+    <!-- Card 3: Independent Reviewer AI -->
+    <g transform="translate(624, 152)">
+      <rect x="0" y="0" width="244" height="236" rx="18" fill="#0f172a" fill-opacity="0.82" stroke="#fb7185" stroke-opacity="0.52" stroke-width="1.5" />
+      <rect x="16" y="16" width="122" height="24" rx="12" fill="#e11d48" fill-opacity="0.24" stroke="#fda4af" stroke-opacity="0.5" />
+      <text x="77" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#fecdd3">STEP 3 · GUARD</text>
+      <text x="16" y="68" font-size="18" font-weight="700" fill="#fff1f2">🛡️ Reviewer AI</text>
+      <text x="16" y="90" font-size="13" fill="#fda4af">独立复核与越权拦截</text>
+      <line x1="16" y1="106" x2="228" y2="106" stroke="#334155" stroke-opacity="0.6" />
+      <text x="16" y="130" font-size="12.5" fill="#e2e8f0">• Checks safety &amp; budget</text>
+      <text x="16" y="152" font-size="12.5" fill="#e2e8f0">• Catches prompt injections</text>
+      <text x="16" y="174" font-size="12.5" fill="#e2e8f0">• Flags unverified evidence</text>
+      <text x="16" y="218" font-size="11.5" fill="#fda4af">Blocks drift before ignition</text>
+    </g>
+
+    <!-- Arrow 3 -> 4 -->
+    <line x1="872" y1="268" x2="908" y2="268" stroke="#4ade80" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+
+    <!-- Card 4: TBC Exact-Action Gate & Human Sign-Off -->
+    <g transform="translate(914, 152)">
+      <rect x="0" y="0" width="242" height="236" rx="18" fill="#0c1a2b" fill-opacity="0.92" stroke="url(#gateBorder)" stroke-width="2" />
+      <rect x="16" y="16" width="136" height="24" rx="12" fill="#16a34a" fill-opacity="0.24" stroke="#4ade80" stroke-opacity="0.55" />
+      <text x="84" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#bbf7d0">STEP 4 · TBC GATE</text>
+      <text x="16" y="68" font-size="18" font-weight="700" fill="#ecfdf5">🔐 Exact-Action Gate</text>
+      <text x="16" y="90" font-size="13" fill="#86efac">确切版本绑定与可验证回执</text>
+      <line x1="16" y1="106" x2="226" y2="106" stroke="#334155" stroke-opacity="0.6" />
+      <text x="16" y="130" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#fde68a">tbc.evaluate(req, ctx)</text>
+      <text x="16" y="152" font-size="12.5" fill="#e2e8f0">• SHA-256 revision binding</text>
+      <text x="16" y="174" font-size="12.5" fill="#e2e8f0">• 409 stale-approval lock</text>
+      <text x="16" y="196" font-size="12.5" fill="#e2e8f0">• tbc.receipt.v1 + hash chain</text>
+      <text x="16" y="218" font-size="11.5" fill="#86efac">ALLOW only on exact revision</text>
+    </g>
+
+    <!-- Crimson Feedback Arc: Reviewer DENY -> Builder Rework -->
+    <path d="M 746 390 C 746 432, 456 432, 456 394" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowRose)" />
+    <rect x="488" y="405" width="228" height="26" rx="13" fill="#2a0d19" stroke="#fb7185" stroke-opacity="0.65" />
+    <text x="602" y="422" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fecdd3">DENY · Drift / Injection Blocked -> Rework</text>
+  </g>
+
+  <!-- Bottom Twin-Track Realization Section -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="44" y="468" font-size="13" font-weight="700" fill="#94a3b8" letter-spacing="0.8">ONE TRUST BOUNDARY · TWO VERIFIABLE REALIZATIONS（同一套信任边界 · 两种直观落脚点）</text>
+
+    <!-- Track A: Software Engineering -->
+    <g transform="translate(44, 484)">
+      <rect x="0" y="0" width="540" height="140" rx="16" fill="#0f172a" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.32" />
+      <text x="20" y="30" font-size="15.5" font-weight="700" fill="#e0f2fe">💻 AI-Native Software Collaboration（工程研发组织）</text>
+      <text x="20" y="56" font-size="12.5" fill="#cbd5e1">• L1 Core (`tbc`): zero-dependency deterministic exact-action evaluator</text>
+      <text x="20" y="79" font-size="12.5" fill="#cbd5e1">• L2 Kernel (`tbc_kernel`): single-writer lock, private secrets, hash chain</text>
+      <text x="20" y="102" font-size="12.5" fill="#cbd5e1">• L3 Workbench (`tbc_workbench`): loopback-only UI &amp; `UNCERTAIN` recovery</text>
+      <text x="20" y="124" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#7dd3fc">python -m tbc demo repository --json</text>
+    </g>
+
+    <!-- Track B: Midnight Showrunner 2027 -->
+    <g transform="translate(616, 484)">
+      <rect x="0" y="0" width="540" height="140" rx="16" fill="#131024" fill-opacity="0.8" stroke="#fde68a" stroke-opacity="0.4" />
+      <text x="20" y="30" font-size="15.5" font-weight="700" fill="#fff7d6">🎆 Midnight Showrunner 2027 · 快 · 高效 · 安全 · 高度个性化</text>
+      <text x="20" y="56" font-size="12.5" fill="#e2e8f0">• 快 &amp; 高效：零构建直出、局部阻塞不拖垮副台、一键五乐章/10分钟大秀</text>
+      <text x="20" y="79" font-size="12.5" fill="#e2e8f0">• 安全：7级横风越狱当场拦截（0发）、SHA-256 确切签发与 409 防误射</text>
+      <text x="20" y="102" font-size="12.5" fill="#e2e8f0">• 高度个性化：任意文字/图案共放 + 零权限沙箱运行期热编译（120ms熔断）</text>
+      <text x="20" y="124" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#fde68a">python examples/midnight_showrunner/app.py</text>
+    </g>
+  </g>
+</svg>

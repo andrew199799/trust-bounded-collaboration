@@ -202,6 +202,16 @@ def test_showrunner_web_server_and_cloudflare_static_hygiene(tmp_path):
     assert "worker-src blob: data:" in headers_text
     assert "child-src blob: data:" in headers_text
     assert "'unsafe-inline'" not in headers_text
+    index_html = (web_dir / "index.html").read_text(encoding="utf-8")
+    for required_id in (
+        'id="tbcBrandWrap"',
+        'id="tbcLiveDemoBtn"',
+        'id="tbcTheaterCard"',
+        'id="tbcRelay"',
+        'id="receiptSealBtn"',
+        "https://github.com/andrew199799/trust-bounded-collaboration",
+    ):
+        assert required_id in index_html, f"Missing self-speaking TBC element in index.html: {required_id}"
     for js_file in web_dir.glob("*.js"):
         src = js_file.read_text(encoding="utf-8")
         assert ".innerHTML" not in src, f"Unsafe innerHTML found in {js_file.name}"

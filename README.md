@@ -2,9 +2,13 @@
 
 [简体中文](README.zh-CN.md)
 
-**One Human. Multiple AIs. Real work. Human meaning stays in command.**
+> **Human defines meaning; AI builds order.**
+>
+> **Trust-Bounded Collaboration (TBC) is a collaboration mechanism that helps Humans retain goals, judgment, evidence, and action consequences in AI-intensive work—protecting Human meaning from being overwritten by agentic execution.**
 
-**Trust-Bounded Collaboration (TBC) is an open practice and reference project for AI-native Individual Organizations.**
+![Trust-Bounded Collaboration (TBC) Concept Overview](docs/assets/tbc-concept-overview.svg)
+
+As an open practice and reference project for AI-native Individual Organizations, TBC does not restrict the growth of intelligence—it restricts uncontrolled power.
 
 TBC explores how one person and multiple AI agents can operate as a real, long-lived working organization — across research, product, engineering, testing, release and operations — without letting growing AI capability silently take over Human goals, judgment or consequence authority.
 
@@ -28,7 +32,22 @@ The current exact-action authority / policy / evidence evaluator is one such exe
 
 Whether collaboration knowledge can remain useful across changing models, vendors, runtimes and languages is a research direction, not an implemented portability feature.
 
-Read the [vNext positioning, capability map and five field cases](https://github.com/andrew199799/trust-bounded-collaboration/blob/main/docs/vnext-positioning.zh-en.md), or try the [1.0 evaluator](#quick-start).
+Read the [vNext positioning, capability map and five field cases](https://github.com/andrew199799/trust-bounded-collaboration/blob/main/docs/vnext-positioning.zh-en.md), try the [1.0 evaluator](#quick-start), or experience TBC live in [Midnight Showrunner 2027](examples/midnight_showrunner/README.md).
+
+## See TBC in Action in 30 Seconds: Midnight Showrunner 2027
+
+![Midnight Showrunner 2027 — Live TBC Interactive Showcase](docs/assets/midnight-showrunner-showcase.png)
+
+Good products speak for themselves. The bundled interactive New Year's Eve waterfront showcase [**Midnight Showrunner 2027**](examples/midnight_showrunner/README.md) (`examples/midnight_showrunner/`) demonstrates how **TBC-backed Human–AI delivery is simultaneously fast, efficient, safe, and highly personalized**—you hold meaning and the exact-revision ignition key while a Builder AI and an independent Reviewer AI uphold execution and safety order (click **`🛡️ 7秒看懂 TBC：AI 越狱被拦`** in the top-left corner for a 7-second live proof):
+
+| Delivery Pillar | What you experience in Midnight Showrunner | Underlying TBC Order Mechanism |
+| --- | --- | --- |
+| **Fast** | Zero-build static bundle; riverfront boats light up even when the main pad holds | Scoped blocker isolation + zero-dependency delivery boundaries |
+| **Efficient** | Human-in-command without micromanaging—1-click 5-movement & 10-min galas run automatically while you own key sign-offs | Role separation, `Human-in-command` loop, and single-writer state locks |
+| **Safe** | Crosswind prompt-injection blocked live (0 live shells fired), stale tabs rejected, midnight timeout reconciled with zero double-fire | Independent Reviewer + `tbc.evaluate()` SHA-256 exact-action binding, `409` optimistic lock & `UNCERTAIN` reconciliation |
+| **Highly Personalized** | Custom wishes, sky-writing, and runtime-compiled user/AI particle code bloom safely alongside the grand gala | Zero-privilege opaque-origin Worker sandbox (`connect-src 'none'`, SHA-256 CSP, 120 ms watchdog) |
+
+Run it locally against the full Python `tbc` + `tbc_kernel` + `tbc_workbench` stack (`pip install -e ".[workbench]"` → `python examples/midnight_showrunner/app.py`), or host `examples/midnight_showrunner/web/` directly as a zero-server static showcase on Cloudflare Pages / Workers Static Assets (browser-standalone WebCrypto TBC evaluation).
 
 ## What this organization is for
 

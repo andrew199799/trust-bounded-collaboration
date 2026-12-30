@@ -41,6 +41,168 @@ html, body {
   z-index: 2;
 }
 
+/* Subtle Top-Left TBC Brand Signature & 7-Second Live Demo Trigger */
+.tbc-brand-wrap {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  transition: opacity 0.4s ease;
+}
+.tbc-brand-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(6, 11, 24, 0.46);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(253, 230, 138, 0.22);
+  border-radius: 999px;
+  padding: 5px 10px 5px 7px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+}
+.tbc-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #050816;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  border-radius: 999px;
+  padding: 0.22rem 0.52rem;
+  box-shadow: 0 0 14px rgba(246, 196, 83, 0.45);
+}
+.tbc-brand-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.tbc-brand-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff7d6;
+}
+.tbc-brand-sub {
+  font-size: 0.66rem;
+  color: rgba(203, 213, 225, 0.8);
+  letter-spacing: 0.02em;
+}
+.tbc-gh-link {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  text-decoration: none;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  background: rgba(14, 116, 144, 0.24);
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+  white-space: nowrap;
+}
+.tbc-gh-link:hover {
+  background: rgba(14, 116, 144, 0.52);
+  border-color: rgba(125, 211, 252, 0.78);
+  color: #ffffff;
+}
+.tbc-demo-btn {
+  background: rgba(15, 23, 42, 0.52);
+  border-color: rgba(251, 113, 133, 0.42);
+  color: #ffe4e6;
+  font-weight: 600;
+  box-shadow: 0 0 16px rgba(244, 63, 94, 0.18);
+}
+.tbc-demo-btn:hover {
+  background: rgba(136, 19, 55, 0.58);
+  border-color: #fda4af;
+  color: #ffffff;
+}
+.tbc-demo-btn.running {
+  background: rgba(136, 19, 55, 0.72);
+  border-color: #fda4af;
+  color: #fff1f2;
+}
+
+/* 7-Second Live TBC Theatrical Proof Banner */
+.tbc-theater-card {
+  position: fixed;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 28px));
+  z-index: 24;
+  background: rgba(7, 11, 26, 0.84);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(253, 230, 138, 0.42);
+  border-radius: 16px;
+  padding: 0.75rem 0.95rem;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.tbc-theater-card.state-warn {
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 28px rgba(251, 191, 36, 0.16);
+}
+.tbc-theater-card.state-deny {
+  border-color: rgba(251, 113, 133, 0.85);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 34px rgba(244, 63, 94, 0.32);
+}
+.tbc-theater-card.state-allow {
+  border-color: rgba(74, 222, 128, 0.75);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 30px rgba(74, 222, 128, 0.22);
+}
+.theater-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.theater-pill {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fde68a;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(253, 230, 138, 0.32);
+  border-radius: 999px;
+  padding: 0.14rem 0.56rem;
+}
+.tbc-theater-card.state-deny .theater-pill {
+  color: #fecdd3;
+  background: rgba(244, 63, 94, 0.22);
+  border-color: rgba(251, 113, 133, 0.55);
+}
+.tbc-theater-card.state-allow .theater-pill {
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(74, 222, 128, 0.5);
+}
+.theater-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #fffbeb;
+}
+.theater-desc {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: rgba(226, 232, 240, 0.9);
+}
+.theater-foot {
+  margin-top: 0.24rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
 /* Ethereal Borderless Top-Center Stage Clock & Chapter Dots */
 .stage-header {
   position: fixed;
@@ -347,6 +509,69 @@ html, body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+}
+.story-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tbc-relay {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(2, 6, 23, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 0.67rem;
+  color: rgba(148, 163, 184, 0.82);
+}
+.relay-step {
+  padding: 0.08rem 0.36rem;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+.relay-step.active {
+  background: rgba(250, 204, 21, 0.2);
+  color: #fef08a;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.28);
+}
+.relay-step.passed {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+.relay-step.blocked {
+  background: rgba(244, 63, 94, 0.28);
+  color: #fecdd3;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.45);
+}
+.relay-arrow { opacity: 0.42; font-size: 0.62rem; }
+.receipt-seal {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.16rem 0.56rem;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid rgba(253, 230, 138, 0.48);
+  background: rgba(246, 196, 83, 0.18);
+  color: #fef3c7;
+  transition: transform 0.12s, filter 0.15s;
+}
+.receipt-seal:hover { transform: translateY(-1px); filter: brightness(1.15); }
+.receipt-seal.deny {
+  border-color: rgba(251, 113, 133, 0.65);
+  background: rgba(244, 63, 94, 0.22);
+  color: #fecdd3;
+}
+.receipt-seal.allow {
+  border-color: rgba(74, 222, 128, 0.55);
+  background: rgba(34, 197, 94, 0.18);
+  color: #bbf7d0;
 }
 .story-meta {
   display: flex;
@@ -668,6 +893,10 @@ body.countdown-active .stage-header .stage-whisper {
 body.countdown-active .bottom-stage {
   display: none !important;
 }
+body.countdown-active .tbc-demo-btn,
+body.countdown-active .tbc-theater-card {
+  display: none !important;
+}
 
 @keyframes chimePop {
   0% { transform: scale(1.26); opacity: 0.65; }
@@ -676,6 +905,8 @@ body.countdown-active .bottom-stage {
 }
 
 /* Pure Spectator Mode: keeps only ethereal gala chapter caption & top-right exit controls */
+body.spectator-mode .tbc-brand-wrap,
+body.spectator-mode .tbc-theater-card,
 body.spectator-mode .countdown-clock,
 body.spectator-mode .act-dots,
 body.spectator-mode .stage-whisper,
@@ -775,5 +1006,23 @@ body.spectator-mode .toast {
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
 }
 .report-body { font-size: 0.88rem; line-height: 1.75; margin: 0.75rem 0; }
-.modal-footer { display: flex; justify-content: flex-end; }
+.modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.modal-link { text-decoration: none; display: inline-flex; align-items: center; }
 .hidden { display: none !important; }
+
+@media (max-width: 1180px) {
+  .stage-header { top: 58px; }
+  .tbc-theater-card { top: 138px; }
+  .tbc-brand-sub { display: none; }
+}
+
+@media (max-width: 920px) {
+  .act-sub { display: none; }
+}
+
+@media (max-width: 680px) {
+  .tbc-brand-title { display: none; }
+  .tbc-relay { display: none; }
+  .stage-header { top: 96px; }
+  .tbc-theater-card { top: 170px; }
+}
