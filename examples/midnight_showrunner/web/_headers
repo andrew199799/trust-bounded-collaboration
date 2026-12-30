@@ -1,0 +1,6 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-hfuoliLQrRwHlUiA8FvDgf/m74Kae/VBwkDpK0aidBA='; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.openai.com https://generativelanguage.googleapis.com https://api.deepseek.com https://openrouter.ai; worker-src blob: data:; child-src blob: data:; frame-src blob:; form-action 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'
