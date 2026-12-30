@@ -1008,6 +1008,12 @@ class Orchestrator:
         mission: dict[str, Any],
         req: DecisionRequest,
     ) -> dict[str, Any]:
+        if not (req.target_artifact_id and req.target_artifact_id.strip()) or not (
+            req.target_artifact_sha256 and req.target_artifact_sha256.strip()
+        ):
+            raise DecisionConflictError(
+                "ACCEPT_AND_PUBLISH requires explicit target_artifact_id and target_artifact_sha256."
+            )
         artifact = self._resolve_bound_artifact(task, req, allow_superseded=False)
         if artifact is None:
             raise DecisionConflictError("Cannot accept and publish a task with no artifact.")

@@ -15,8 +15,10 @@ Tagging, GitHub Release and package publication remain separate Human-controlled
   idempotent publish, bridging every Human publish decision through L1 `tbc.evaluate()`
   to emit deterministic `tbc.receipt.v1` receipts.
   - Cross-platform single-writer `StateLock`, SQLite WAL storage, startup crash
-    recovery, private-ACL `SecretStore` (zero plaintext in SQLite), and tamper-evident
-    SHA-256 decision hash chain.
+    recovery, private-ACL `SecretStore` (zero plaintext in SQLite; credentials rejected
+    in `RoleConfig.extra`), and tamper-evident SHA-256 decision hash chain (detects
+    tampering and middle-row deletion/reordering; tail-truncation detection requires an
+    external anchor).
   - Cognitive-independence enforcement, SHA-256 untrusted-data review envelope,
     fixed-vocabulary deterministic engine facts, context-budget no-truncation guard,
     and duplicate-SHA256 stagnation circuit-breaker.
@@ -32,8 +34,8 @@ Tagging, GitHub Release and package publication remain separate Human-controlled
     zero-server static deployment (`examples/midnight_showrunner/web/`).
 - **L3 Optional Local Workbench (`tbc_workbench`, `[workbench]` extra, `experimental`):**
   Local loopback FastAPI + SSE + self-contained strict-CSP UI (zero vendored third-party
-  JS) with one-time Bearer token auth, loopback Host guard, HTTP role SSRF/CLI allowlist,
-  and sandboxed authenticated attachment previews.
+  JS) with per-launch Bearer token auth, IPv4/IPv6 loopback Host guard, HTTP role
+  SSRF/CLI allowlist, and sandboxed authenticated attachment previews.
 - **ADR-0001 (`docs/adr-0001-v1-1-tiered-architecture.md`):** Documents the one-way
   tiered boundary (`tbc_workbench -> tbc_kernel -> tbc`) and honest maturity labels.
 

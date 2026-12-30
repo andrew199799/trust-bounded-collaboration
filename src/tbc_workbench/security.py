@@ -13,6 +13,8 @@ from tbc_kernel import RoleConfig
 DEFAULT_ALLOWED_HTTP_HOSTS = (
     "127.0.0.1",
     "localhost",
+    "::1",
+    "[::1]",
 )
 
 DEFAULT_ALLOWED_API_KEY_ENVS = frozenset(

@@ -380,3 +380,67 @@ def test_carbon_audit_phase2_regressions(tmp_path):
         assert cal["denominators"]["post_approve_human_decisions"] == 0
         assert cal["denominators"]["unpaired_human_decisions"] == 1
         assert k.verify_decision_chain()["valid"] is True
+
+
+def test_sdk_publish_requires_exact_artifact_binding(tmp_path):
+    with TBCKernel(db_path=tmp_path / "bind.sqlite3", exports_dir=tmp_path / "exp") as k:
+        created = k.create_mission(MissionCreate(title="Exact Bind", goal="Verify publish binding", max_rounds=3))
+        tid = created["task"]["id"]
+        detail = asyncio.run(k.run_until_pause(tid, timeout=10.0))
+        assert detail["task"]["status"] == "AWAITING_ACCEPTANCE"
+        b = _binding(detail)
+
+        # Omitting both or either target_artifact_id / target_artifact_sha256 fails closed
+        with pytest.raises(DecisionConflictError, match="target_artifact_id"):
+            k.accept_and_publish(tid, actor="Owner", note="no binding")
+        with pytest.raises(DecisionConflictError, match="target_artifact_sha256"):
+            k.accept_and_publish(
+                tid,
+                actor="Owner",
+                note="missing digest",
+                target_artifact_id=b["target_artifact_id"],
+            )
+        with pytest.raises(DecisionConflictError, match="target_artifact_id"):
+            k.accept_and_publish(
+                tid,
+                actor="Owner",
+                note="missing id",
+                target_artifact_sha256=b["target_artifact_sha256"],
+            )
+
+        # Supplying both exact bindings succeeds
+        pub = k.accept_and_publish(tid, actor="Owner", note="exact", **b)
+        assert pub["detail"]["task"]["status"] == "PUBLISHED"
+
+
+def test_sdk_rejects_secrets_in_role_config_extra(tmp_path):
+    db_file = tmp_path / "extra_sec.sqlite3"
+    with TBCKernel(db_path=db_file, exports_dir=tmp_path / "exp") as k:
+        for bad_extra in (
+            {"api_key": "plaintext-key-123"},
+            {"nested": {"auth_token": "secret-val"}},
+            {"headers": {"Authorization": "Bearer abcdefghijklmnop"}},
+            {"note": "leaked sk-test-secret-value-1234567890"},
+        ):
+            with pytest.raises(ValueError, match="RoleConfig.extra"):
+                k.create_mission(
+                    MissionCreate(
+                        title="Bad Extra",
+                        goal="Should not persist secret",
+                        builder_config=RoleConfig(
+                            role_id="builder_extra",
+                            runner="mock",
+                            model="mock-v1",
+                            extra=bad_extra,
+                        ),
+                        reviewer_config=RoleConfig(
+                            role_id="reviewer_clean",
+                            runner="mock",
+                            model="mock-v2",
+                        ),
+                    )
+                )
+        assert k.list_missions() == []
+    raw_db = db_file.read_bytes()
+    assert b"plaintext-key-123" not in raw_db
+    assert b"sk-test-secret-value-1234567890" not in raw_db

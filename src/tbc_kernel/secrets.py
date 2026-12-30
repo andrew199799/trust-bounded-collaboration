@@ -10,6 +10,9 @@ from pathlib import Path
 from typing import Any
 
 _REF_PATTERN = re.compile(r"^[a-zA-Z0-9_-]{8,64}$")
+_SENSITIVE_EXTRA_KEY_RE = re.compile(
+    r"(?i)(?:^|[_-])(?:api[_-]?key|secret|token|password|passwd|credential|authorization|private[_-]?key|cookie)(?:$|[_-])"
+)
 _SECRET_TOKEN_RE = re.compile(
     r"(?i)(?:sk-[a-zA-Z0-9_-]{12,}|AIza[0-9A-Za-z_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|"
     r"github_pat_[A-Za-z0-9_]{20,}|xai-[A-Za-z0-9_-]{12,}|gsk_[A-Za-z0-9_-]{12,}|"
@@ -118,12 +121,50 @@ class EphemeralSecretStore(SecretStore):
         return self._items.pop(ref, None) is not None
 
 
+def validate_no_secrets_in_extra(extra: Any, *, path: str = "extra") -> None:
+    """Reject secret-like keys or credential token shapes inside RoleConfig.extra."""
+    if isinstance(extra, dict):
+        for key, value in extra.items():
+            key_str = str(key)
+            child_path = f"{path}.{key_str}"
+            if _SENSITIVE_EXTRA_KEY_RE.search(key_str):
+                raise ValueError(
+                    f"Secret-like key '{child_path}' is forbidden in RoleConfig.extra; "
+                    "use RoleConfig.api_key or api_key_env instead."
+                )
+            validate_no_secrets_in_extra(value, path=child_path)
+    elif isinstance(extra, (list, tuple)):
+        for idx, item in enumerate(extra):
+            validate_no_secrets_in_extra(item, path=f"{path}[{idx}]")
+    elif isinstance(extra, str) and _SECRET_TOKEN_RE.search(extra):
+        raise ValueError(
+            f"Secret token shape detected in '{path}'; RoleConfig.extra must not carry credentials."
+        )
+
+
+def _redact_extra_value(value: Any) -> Any:
+    if isinstance(value, dict):
+        out: dict[str, Any] = {}
+        for k, v in value.items():
+            if _SENSITIVE_EXTRA_KEY_RE.search(str(k)):
+                out[k] = "[REDACTED]"
+            else:
+                out[k] = _redact_extra_value(v)
+        return out
+    if isinstance(value, list):
+        return [_redact_extra_value(item) for item in value]
+    if isinstance(value, str):
+        return redact_secret_text(value)
+    return value
+
+
 def sanitize_role_config_for_storage(
     config: dict[str, Any],
     secret_store: SecretStore,
 ) -> dict[str, Any]:
-    """Move any inline `api_key` into SecretStore so raw secrets never enter SQLite."""
+    """Move any inline `api_key` into SecretStore and reject credentials in `extra`."""
     cleaned = dict(config)
+    validate_no_secrets_in_extra(cleaned.get("extra"), path="role_config.extra")
     raw_key = cleaned.get("api_key")
     if isinstance(raw_key, str) and raw_key.strip():
         cleaned["secret_ref"] = secret_store.put(raw_key)
@@ -135,5 +176,7 @@ def redact_role_config(config: dict[str, Any]) -> dict[str, Any]:
     """Return a copy safe for API responses and logs (never exposing raw secrets)."""
     cleaned = dict(config)
     cleaned["api_key"] = None
+    if "extra" in cleaned and cleaned["extra"]:
+        cleaned["extra"] = _redact_extra_value(cleaned["extra"])
     cleaned["has_secret"] = bool(cleaned.get("secret_ref") or cleaned.get("api_key_env"))
     return cleaned

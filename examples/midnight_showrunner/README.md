@@ -48,8 +48,8 @@ Requires `pip install -e ".[workbench]"`:
 python examples/midnight_showrunner/app.py
 ```
 
-Open `http://127.0.0.1:8790/game/#token=<token-from-workbench.token>` (the one-time private token
-file path is printed to stderr at startup).
+Open `http://127.0.0.1:8790/game/#token=<token-from-workbench.token>` (the per-launch private
+token file path is printed to stderr at startup).
 
 ### 2. Zero-Server Cloudflare Pages / Workers Static Assets Showcase (`web/`)
 

@@ -263,3 +263,14 @@ def test_carbon_audit_phase3_regressions(tmp_path):
 
     # Auto-generated token file is removed cleanly on shutdown
     assert not token_file.exists()
+
+
+def test_workbench_allows_ipv6_loopback_host(tmp_path):
+    app = create_app(
+        db_path=tmp_path / "ipv6.sqlite3",
+        exports_dir=tmp_path / "exp",
+        auth_token="ipv6-test-token",
+    )
+    with TestClient(app, base_url="http://[::1]:8787") as client:
+        assert client.get("/api/health").status_code == 200
+        assert client.get("/api/packs", headers={"Authorization": "Bearer ipv6-test-token"}).status_code == 200

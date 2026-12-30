@@ -85,7 +85,7 @@ def create_app(
             if security.token_generated:
                 hint = f"  Token file (private ACL): {written_token_file}\n" if written_token_file else ""
                 print(
-                    "[TBC Workbench] Generated one-time local access token.\n"
+                    "[TBC Workbench] Generated per-launch local access token (reusable until server exits).\n"
                     f"{hint}"
                     "  Send header: Authorization: Bearer <token>\n"
                     "  (or set TBC_WORKBENCH_TOKEN for a fixed local token)",
