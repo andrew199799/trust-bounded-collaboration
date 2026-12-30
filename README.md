@@ -251,7 +251,7 @@ The first-run check reports elapsed time against a ten-minute target.
 
 ## Project status, feedback and participation
 
-The positioning direction is **vNext**; the repository implements **v1.1.0** with a frozen, zero-dependency **`1.0` L1 Core contract** (`tbc`, `stable`) alongside additive optional tiers documented in [ADR-0001](docs/adr-0001-v1-1-tiered-architecture.md):
+The positioning direction is **vNext**; the repository implements **`1.1.0`** with a frozen, zero-dependency **`1.0` L1 Core contract** (`tbc`, `stable`) alongside additive optional tiers documented in [ADR-0001](docs/adr-0001-v1-1-tiered-architecture.md):
 
 - **L0 Method (`method/`, `stable`):** Zero-code project-root templates (`GOVERNANCE_PROFILE.md`, `AGENTS.md`, `PROJECT_MEMORY.md`), operating loop, and adoption walkthroughs.
 - **L1 Core (`tbc`, `stable`, zero runtime dependencies):** Frozen four-function `1.0` exact-action authority / policy / evidence evaluator (`tbc.request.v1` / `tbc.context.v1` / `tbc.receipt.v1`).
