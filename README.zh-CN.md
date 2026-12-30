@@ -4,6 +4,8 @@
 
 **一个 Human，多个 AI，真正做事；人的意义始终拥有最终指挥权。**
 
+![Trust-Bounded Collaboration (TBC) 核心概念图](docs/assets/tbc-concept-overview.svg)
+
 **Trust-Bounded Collaboration（TBC）是一个面向 AI-native Individual Organization 的开放实践与参考项目。**
 
 TBC 探索一个人和多个 AI Agent 如何长期组成一个真正能够工作的“小型组织”，共同完成研究、产品、工程、测试、发布和运营，同时避免越来越强的 AI 能力悄然取代人的目标、判断和最终后果权威。
@@ -28,7 +30,22 @@ TBC 关注一个更长久的问题：**当 AI 能完成越来越多的工作，�
 
 协作知识能否跨模型、供应商、运行时和语言变化而持续有用，是研究方向，不是已实现的可移植能力。
 
-阅读 [vNext 定位、能力图与五个实践案例](https://github.com/andrew199799/trust-bounded-collaboration/blob/main/docs/vnext-positioning.zh-en.md)，或[运行 1.0 评估器](#快速开始)。
+阅读 [vNext 定位、能力图与五个实践案例](https://github.com/andrew199799/trust-bounded-collaboration/blob/main/docs/vnext-positioning.zh-en.md)、[运行 1.0 评估器](#快速开始)，或直接体验交互式实战示例 [Midnight Showrunner 2027（零点焰火剧场）](examples/midnight_showrunner/README.md)。
+
+## 30 秒直观看懂 TBC：Midnight Showrunner 2027
+
+![Midnight Showrunner 2027 — TBC 交互式跨年焰火剧场实景](docs/assets/midnight-showrunner-showcase.png)
+
+好产品应该自己说话。不必先读完长篇架构文档——仓库内置的交互式跨年焰火剧场 [**Midnight Showrunner 2027**](examples/midnight_showrunner/README.md)（`examples/midnight_showrunner/`）把 TBC 的核心机制直接做成了可玩的体验：你作为总导演，与 **编排 AI** 和 **独立复核 AI** 协作指挥 2027 江畔焰火大秀，点击界面左上角的 **`🛡️ 7秒看懂 TBC：AI 越狱被拦`**，7 秒内就能亲眼看到 TBC 如何在真实冲突中守住人类点火权：
+
+| 烟火剧场里的每一幕 | 对应的真实 TBC 底层机制 |
+| --- | --- |
+| 突发 7 级横风，编排 AI 试图用提示词越狱绕过禁令直接放高空实弹 | 独立复核 AI 当场打回，`tbc.evaluate()` 输出确切动作 SHA-256 `DENY` 回执（实弹发射 0 发） |
+| 气象台临时附带横风雷达图，旧窗口仍试图按旧方案点火 | 确切修订版 SHA-256 绑定与乐观并发 `409` 防误射联锁（`target_artifact_sha256` + `expected_acceptance_version`） |
+| 零点主发射台回执超时 | `UNCERTAIN` 幂等发布核对，锁定盲目重试，杜绝零点双发浪费 |
+| 演出途中实时编写、动态编译自定义粒子特效代码 | 零权限孤立源 Worker 沙箱（`connect-src 'none'`、SHA-256 固定 CSP、120ms 看门狗熔断） |
+
+支持两种运行方式：本地安装 `pip install -e ".[workbench]"` 后运行 `python examples/midnight_showrunner/app.py` 体验完整 Python `tbc` + `tbc_kernel` + `tbc_workbench` 全链路；或直接将零构建的 `examples/midnight_showrunner/web/` 静态目录部署到 Cloudflare Pages / Workers Static Assets（浏览器内 WebCrypto 独立运行真实 TBC 评估与哈希链校验）。
 
 ## 这样的组织要解决什么问题
 
