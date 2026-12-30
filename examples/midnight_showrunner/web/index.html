@@ -52,17 +52,66 @@
   <!-- Subtle Floating Corner Icons (Top-Right; splits into clean 2 rows on mobile) -->
   <div class="corner-controls">
     <div class="corner-group corner-primary">
+      <button id="cardReplyBtn" type="button" class="fab-pill card-btn card-only-btn" title="转发给更多朋友，或回赠一张专属 2027 焰火贺卡"><span class="lbl-full">💌 转发/回赠</span><span class="lbl-short">💌 转发</span></button>
       <button id="galaToggleBtn" type="button" class="fab-pill gala-btn" title="一键开启五乐章跨年大型焰火汇演"><span class="lbl-full">🎇 一键汇演</span><span class="lbl-short">🎇 汇演</span></button>
       <button id="spectatorBtn" type="button" class="fab-pill" title="纯享观赏模式：隐藏全部界面"><span class="lbl-full">✨ 纯享</span><span class="lbl-short">✨ 纯享</span></button>
       <button id="soundToggle" type="button" class="fab-icon" title="音效开关">🔊</button>
       <button id="galaSettingsBtn" type="button" class="fab-icon" title="汇演主题、曲目与零点预演设置">⚙️</button>
     </div>
     <div class="corner-group corner-secondary">
+      <button id="cardOpenBtn" type="button" class="fab-pill card-btn" title="制作 2027 专属焰火贺卡转发给指定朋友（朋友打开直入纯享模式）"><span class="lbl-full">💌 发贺卡</span><span class="lbl-short">💌 贺卡</span></button>
       <button id="countdownModeBtn" type="button" class="fab-pill countdown-btn" title="全屏 2027 元旦上海时间（UTC+8）跨年倒计时 + 12 声钟鸣 + 10 分钟汇演"><span class="lbl-full">⏳ 跨年倒计时</span><span class="lbl-short">⏳ 倒计时</span></button>
       <button id="reportBtn" type="button" class="fab-icon" title="2027 跨年纪念战报">🏆</button>
       <button id="xrayToggle" type="button" class="fab-icon subtle" title="掀开引擎盖：TBC 底层回执与挑刺台">🔧</button>
     </div>
   </div>
+
+  <!-- Minimal Floating Recipient Blessing Ribbon (Visible ONLY after opening a shared Greeting Card in Pure Spectator Mode) -->
+  <button id="cardBanner" type="button" class="card-banner hidden" aria-live="polite" title="点击可重温贺卡全文">
+    <div id="cardBannerMain" class="card-banner-main"></div>
+    <div id="cardBannerSub" class="card-banner-sub"></div>
+  </button>
+  <div id="cardSkyHint" class="card-sky-hint hidden">✨ 轻点或滑动夜空随时加放礼花 · 点右上角「探索」体验完整剧场</div>
+
+  <!-- Recipient Greeting Card Opening Overlay (4 selectable styles: a/b/c/d; opens directly in Pure Spectator Mode) -->
+  <section id="cardEnvelope" class="card-envelope hidden" aria-label="2027 跨年专属焰火贺卡">
+    <div id="cardEnvelopeBox" class="card-shell card-style-a">
+      <!-- Style B Envelope Flap & Wax Seal -->
+      <div class="env-flap" aria-hidden="true"></div>
+      <button id="cardWaxSealBtn" type="button" class="env-wax-seal" title="点击火漆启封，点亮专属焰火">
+        <span class="wax-year">2027</span>
+        <span class="wax-word">启封</span>
+      </button>
+
+      <!-- Inner Frame (used cleanly by Style C & shared by all styles) -->
+      <div class="env-inner">
+        <div class="env-head">
+          <span id="envBadge" class="env-badge">✨ 2027 跨年专属焰火贺卡</span>
+          <span id="envStamp" class="env-stamp">新岁</span>
+        </div>
+
+        <div id="envYear" class="env-year">2027</div>
+        <div id="envTicketKicker" class="env-ticket-kicker">2027 跨年江畔焰火盛典 · 专属纯享席位</div>
+        <div id="envTo" class="env-to">致 挚友</div>
+        <p id="envMsg" class="env-msg">2027 岁岁常欢愉，万事皆胜意！</p>
+        <div id="envFrom" class="env-from">—— 你的朋友 敬贺</div>
+
+        <!-- Style D Ticket Stub Meta -->
+        <div class="env-ticket-divider" aria-hidden="true"></div>
+        <div class="env-ticket-meta">
+          <div><span class="meta-k">赠票人</span><strong id="envTicketFrom">你的朋友</strong></div>
+          <div><span class="meta-k">观演模式</span><strong class="meta-ok">纯享五乐章大秀</strong></div>
+        </div>
+
+        <button id="cardUnsealBtn" type="button" class="env-cta">🎇 点亮我的 2027 专属焰火</button>
+
+        <div class="env-foot">
+          <span class="env-tbc-sign">TBC · 人负责意义，AI 构建秩序</span>
+          <button id="cardSkipExploreBtn" type="button" class="env-skip-btn">跳过启封，探索全部</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Full-Screen 2027 Shanghai Time (UTC+8) New Year Countdown Overlay (Transparent over WebGL2 Sky!) -->
   <section id="midnightOverlay" class="midnight-overlay hidden" aria-label="2027 元旦全屏倒计时">
@@ -291,6 +340,96 @@
       <div id="eventLog" class="log-box"></div>
     </section>
   </aside>
+
+  <!-- 2027 Shareable Greeting Card Studio Modal (4 selectable styles + free manual blessing input) -->
+  <div id="cardModal" class="modal hidden" aria-label="制作 2027 跨年专属焰火贺卡">
+    <div class="modal-card card-studio">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-badge">SHAREABLE CARD · 朋友打开直入纯享模式</span>
+          <h2>💌 定制 2027 专属焰火贺卡</h2>
+        </div>
+        <button id="closeCardModalBtn" type="button" class="mini-x">✕</button>
+      </div>
+
+      <div class="gala-field">
+        <span class="gala-label">1. 选择贺卡皮肤（4 套随心切换 · 实时预览）</span>
+        <div id="cardStyleGroup" class="pill-group">
+          <button type="button" class="mini-pill active" data-card-style="a">✨ 鎏金透玻璃</button>
+          <button type="button" class="mini-pill" data-card-style="b">🧧 朱砂火漆</button>
+          <button type="button" class="mini-pill" data-card-style="c">📜 暗夜诗笺</button>
+          <button type="button" class="mini-pill" data-card-style="d">🎟️ 黑金VIP券</button>
+        </div>
+        <!-- Live Miniature Card Skin Preview -->
+        <div id="cardLivePreview" class="card-mini-preview card-style-a" aria-label="贺卡样式实时预览">
+          <div class="mini-prev-top">
+            <span id="miniPrevBadge" class="mini-prev-badge">✨ 来自 你的朋友 的 2027 焰火贺卡</span>
+            <span id="miniPrevStamp" class="mini-prev-stamp">2027</span>
+          </div>
+          <div id="miniPrevTo" class="mini-prev-to">致 挚友</div>
+          <div id="miniPrevMsg" class="mini-prev-msg">“2027 岁岁常欢愉，万事皆胜意！”</div>
+          <div id="miniPrevFrom" class="mini-prev-from">—— 你的朋友 敬贺</div>
+        </div>
+      </div>
+
+      <div class="card-form-grid">
+        <div class="gala-field">
+          <div class="card-label-row">
+            <span class="gala-label">2. 送给谁（朋友称呼）</span>
+            <button id="cardQuickReplyChip" type="button" class="mini-pill hidden">↩️ 回赠</button>
+          </div>
+          <input id="cardToInput" type="text" maxlength="16" placeholder="选填，如：林晓、挚友、家人" />
+        </div>
+        <div class="gala-field">
+          <span class="gala-label">3. 你的落款</span>
+          <input id="cardFromInput" type="text" maxlength="16" placeholder="选填，如：老友 Andrew" />
+        </div>
+      </div>
+
+      <div class="gala-field">
+        <span class="gala-label">4. 手工输入专属祝福词（支持自由编辑，最多 60 字）</span>
+        <textarea id="cardMsgInput" rows="2" maxlength="60" placeholder="写下你想送给 TA 的 2027 新年祝福词…">2027 岁岁常欢愉，万事皆胜意！</textarea>
+        <div id="cardPresetGroup" class="pill-group">
+          <button type="button" class="mini-pill preset-chip" data-preset="2027 岁岁常欢愉，万事皆胜意！">岁岁常欢愉</button>
+          <button type="button" class="mini-pill preset-chip" data-preset="愿你 2027 平安喜乐，所念皆如愿，烟火向星辰！">平安喜乐</button>
+          <button type="button" class="mini-pill preset-chip" data-preset="2027 前程似锦，暴富顺遂，每一天都光芒万丈！">前程似锦</button>
+          <button type="button" class="mini-pill preset-chip" data-preset="祝您 2027 身体健康，阖家幸福，福暖四季！">长辈安康</button>
+        </div>
+      </div>
+
+      <div class="gala-field">
+        <span class="gala-label">5. 夜空大字烟花词（选填，留空自动取称呼或祝福短句）</span>
+        <input id="cardSkyInput" type="text" maxlength="12" placeholder="如：林晓 新年快乐（会直接绽放在夜空）" />
+      </div>
+
+      <div class="gala-field">
+        <span class="gala-label">6. 搭配焰火主题与交响配乐</span>
+        <div id="cardThemeGroup" class="pill-group">
+          <button type="button" class="mini-pill active" data-card-theme="newyear">🎆 2027 盛典</button>
+          <button type="button" class="mini-pill" data-card-theme="sakura">🌸 樱花雨</button>
+          <button type="button" class="mini-pill" data-card-theme="imperial">🐉 盛世鎏金</button>
+          <button type="button" class="mini-pill" data-card-theme="cyber">🌌 赛博星海</button>
+        </div>
+        <div id="cardSongGroup" class="pill-group">
+          <button type="button" class="mini-pill active" data-card-song="happy_new_year">🎶 新年好</button>
+          <button type="button" class="mini-pill" data-card-song="auld_lang_syne">🔔 友谊地久天长</button>
+          <button type="button" class="mini-pill" data-card-song="new_year_carol">🎄 欢庆新年</button>
+          <button type="button" class="mini-pill" data-card-song="harbor_nocturne">🌌 江畔星海</button>
+        </div>
+      </div>
+
+      <div class="gala-field">
+        <span class="gala-label">专属转发链接（点开即入纯享模式，朋友可随时退出探索）</span>
+        <input id="cardLinkOutput" type="text" readonly />
+      </div>
+
+      <div class="card-studio-actions">
+        <button id="cardCopyBtn" type="button" class="act-btn gold">📋 复制贺卡文案与链接</button>
+        <button id="cardShareBtn" type="button" class="act-btn cyan hidden">📤 手机直接分享</button>
+        <button id="cardPreviewBtn" type="button" class="act-btn ghost">👁️ 预览朋友打开效果</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 2027 New Year Director Report Card Modal -->
   <div id="reportModal" class="modal hidden">

@@ -338,6 +338,515 @@ html, body {
   border-color: #fda4af;
   color: #ffffff;
 }
+.fab-pill.card-btn {
+  background: linear-gradient(135deg, rgba(190, 24, 93, 0.44), rgba(217, 119, 6, 0.42));
+  border-color: rgba(253, 230, 138, 0.56);
+  color: #fff7ed;
+  font-weight: 600;
+}
+.fab-pill.card-btn:hover {
+  background: linear-gradient(135deg, rgba(219, 39, 119, 0.62), rgba(245, 158, 11, 0.55));
+  border-color: #fef08a;
+  color: #ffffff;
+}
+.fab-pill.card-only-btn { display: none; }
+body.card-mode .fab-pill.card-only-btn { display: inline-flex; align-items: center; }
+body.card-mode #galaToggleBtn,
+body.card-mode #galaSettingsBtn,
+body.card-mode .gala-caption { display: none; }
+
+/* Recipient Pure Spectator Blessing Ribbon */
+.card-banner {
+  position: fixed;
+  top: calc(52px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+  max-width: min(560px, calc(100vw - 24px));
+  background: rgba(6, 11, 26, 0.56);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(253, 230, 138, 0.38);
+  border-radius: 18px;
+  padding: 0.44rem 1.05rem;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+  transition: opacity 0.35s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.card-banner:hover {
+  border-color: rgba(253, 230, 138, 0.72);
+  transform: translateX(-50%) translateY(-1px);
+}
+.card-banner-main {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fef3c7;
+  line-height: 1.4;
+}
+.card-banner-sub {
+  font-size: 0.7rem;
+  color: rgba(203, 213, 225, 0.82);
+  margin-top: 2px;
+}
+.card-sky-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 16;
+  max-width: calc(100vw - 24px);
+  background: rgba(5, 9, 22, 0.48);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 0.32rem 0.9rem;
+  font-size: 0.72rem;
+  color: rgba(226, 232, 240, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+.card-sky-hint.faded { opacity: 0; }
+
+/* Recipient Greeting Card Opening Overlay (4 Authentic Skins: a / b / c / d) */
+.card-envelope {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  background: rgba(2, 5, 16, 0.38);
+  backdrop-filter: blur(5px);
+  transition: opacity 0.45s ease;
+}
+.card-envelope.unsealing-bg { opacity: 0; pointer-events: none; }
+.card-shell {
+  position: relative;
+  width: min(368px, 100%);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  border-radius: 26px;
+  text-align: center;
+  animation: cardFloatIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-shell.unsealing {
+  animation: cardStarlightUnseal 0.56s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes cardFloatIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cardStarlightUnseal {
+  0% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
+  40% { opacity: 0.95; transform: scale(1.04) translateY(-10px); filter: brightness(1.35) drop-shadow(0 0 28px rgba(253, 230, 138, 0.85)); }
+  100% { opacity: 0; transform: scale(1.12) translateY(-48px); filter: brightness(1.8); }
+}
+@keyframes waxPulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(245, 158, 11, 0.52), 0 0 0 0 rgba(253, 224, 71, 0.36), inset 0 2px 4px rgba(255, 255, 255, 0.55); }
+  50% { box-shadow: 0 8px 28px rgba(245, 158, 11, 0.72), 0 0 0 10px rgba(253, 224, 71, 0), inset 0 2px 4px rgba(255, 255, 255, 0.65); }
+}
+@keyframes ctaShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.env-flap,
+.env-wax-seal,
+.env-stamp,
+.env-ticket-kicker,
+.env-ticket-divider,
+.env-ticket-meta { display: none; }
+
+.env-inner {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.env-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.env-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(253, 230, 138, 0.36);
+}
+.env-year {
+  font-size: 2.75rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 52%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.env-to {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #fef3c7;
+}
+.env-msg {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(248, 250, 252, 0.95);
+  word-break: break-word;
+}
+.env-from {
+  font-size: 0.78rem;
+  color: rgba(253, 230, 138, 0.86);
+}
+.env-cta {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 0.78rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  color: #050816;
+  background: linear-gradient(135deg, #fde68a 0%, #facc15 48%, #f59e0b 100%);
+  background-size: 200% 200%;
+  animation: ctaShimmer 3.6s ease infinite;
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.36);
+  transition: transform 0.14s ease, filter 0.15s ease;
+}
+.env-cta:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.env-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 0.25rem;
+  font-size: 0.68rem;
+  color: rgba(148, 163, 184, 0.85);
+}
+.env-skip-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #7dd3fc;
+  font-size: 0.7rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Skin A: Cinema Glass Gold */
+.card-style-a {
+  background: linear-gradient(160deg, rgba(12, 20, 44, 0.74) 0%, rgba(6, 10, 24, 0.86) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(253, 230, 138, 0.48);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 251, 235, 0.24);
+}
+.card-style-a .env-from { display: none; }
+
+/* Skin B: Crimson Satin Envelope + Golden Wax Seal */
+.card-style-b {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.18), transparent 55%),
+    linear-gradient(165deg, #741227 0%, #4d0919 55%, #300510 100%);
+  border: 1px solid rgba(253, 224, 71, 0.56);
+  box-shadow: 0 24px 62px rgba(0, 0, 0, 0.68), inset 0 0 0 4px rgba(253, 224, 71, 0.1);
+  overflow: hidden;
+}
+.card-style-b .env-flap {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 74px;
+  background: linear-gradient(180deg, rgba(136, 19, 55, 0.94), rgba(88, 10, 32, 0.88));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid rgba(253, 230, 138, 0.35);
+  pointer-events: none;
+}
+.card-style-b .env-wax-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 4;
+  width: 64px;
+  height: 64px;
+  margin: 34px auto -12px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #450a0a;
+  background: radial-gradient(circle at 32% 30%, #fef08a 0%, #eab308 44%, #b45309 100%);
+  border: 2px solid rgba(255, 251, 235, 0.72);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.55);
+  animation: waxPulse 2.4s ease-in-out infinite;
+  transition: transform 0.18s ease;
+}
+.card-style-b .env-wax-seal:hover { transform: scale(1.06); }
+.card-style-b .wax-year { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; }
+.card-style-b .wax-word { font-size: 0.92rem; font-weight: 900; line-height: 1.05; }
+.card-style-b .env-inner { padding-top: 1.15rem; }
+.card-style-b .env-year { display: none; }
+.card-style-b .env-badge {
+  background: transparent;
+  border: none;
+  letter-spacing: 0.2em;
+  color: rgba(254, 240, 138, 0.88);
+  padding: 0;
+}
+.card-style-b .env-msg {
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(253, 230, 138, 0.24);
+  border-radius: 14px;
+  padding: 0.75rem 0.85rem;
+}
+.card-style-b .env-from { text-align: right; }
+.card-style-b .env-cta { color: #450a0a; }
+.card-style-b .env-foot { color: rgba(254, 205, 211, 0.72); }
+
+/* Skin C: Ink & Gold Oriental Poem */
+.card-style-c {
+  background: linear-gradient(180deg, rgba(11, 17, 32, 0.88) 0%, rgba(15, 23, 42, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 200, 145, 0.45);
+  border-radius: 20px;
+  padding: 10px;
+  text-align: left;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+}
+.card-style-c .env-inner {
+  border: 1px solid rgba(226, 200, 145, 0.24);
+  border-radius: 14px;
+  padding: 1.15rem 1.1rem;
+}
+.card-style-c .env-head { justify-content: space-between; }
+.card-style-c .env-badge {
+  background: transparent;
+  border: none;
+  padding: 0;
+  letter-spacing: 0.22em;
+  color: rgba(253, 230, 138, 0.85);
+}
+.card-style-c .env-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: #9f1239;
+  border: 1px solid rgba(254, 205, 211, 0.5);
+  color: #fff1f2;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.card-style-c .env-year { display: none; }
+.card-style-c .env-to {
+  font-size: 0.86rem;
+  letter-spacing: 0.12em;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(226, 200, 145, 0.18);
+}
+.card-style-c .env-msg {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0;
+}
+.card-style-c .env-from {
+  text-align: right;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(226, 200, 145, 0.18);
+  color: rgba(148, 163, 184, 0.9);
+}
+.card-style-c .env-cta {
+  border-radius: 12px;
+  color: #fef3c7;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(253, 230, 138, 0.55);
+  box-shadow: none;
+}
+
+/* Skin D: Black-Gold VIP Gala Ticket */
+.card-style-d {
+  background: linear-gradient(160deg, rgba(15, 20, 38, 0.92) 0%, rgba(6, 9, 20, 0.96) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(250, 204, 21, 0.58);
+  border-radius: 20px;
+  text-align: left;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+.card-style-d .env-head { justify-content: space-between; }
+.card-style-d .env-badge {
+  color: #050816;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  border: none;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.card-style-d .env-stamp {
+  display: inline-flex;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.66rem;
+  color: #7dd3fc;
+}
+.card-style-d .env-year { display: none; }
+.card-style-d .env-ticket-kicker {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: rgba(148, 163, 184, 0.88);
+}
+.card-style-d .env-msg {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.65rem 0.78rem;
+  font-size: 0.86rem;
+}
+.card-style-d .env-from { display: none; }
+.card-style-d .env-ticket-divider {
+  display: block;
+  position: relative;
+  border-top: 1.5px dashed rgba(253, 230, 138, 0.36);
+  margin: 4px -22px;
+}
+.card-style-d .env-ticket-divider::before,
+.card-style-d .env-ticket-divider::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #060b19;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+}
+.card-style-d .env-ticket-divider::before { left: -8px; }
+.card-style-d .env-ticket-divider::after { right: -8px; }
+.card-style-d .env-ticket-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 0.74rem;
+}
+.card-style-d .meta-k {
+  display: block;
+  font-size: 0.66rem;
+  color: rgba(148, 163, 184, 0.82);
+}
+.card-style-d .env-ticket-meta strong { color: #fde68a; }
+.card-style-d .env-ticket-meta .meta-ok { color: #4ade80; }
+.card-style-d .env-cta {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fde68a 0%, #fef08a 45%, #6ee7b7 100%);
+}
+
+/* Greeting Card Studio Modal Controls */
+.card-studio {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.card-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.card-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.card-label-row .mini-pill {
+  padding: 0.12rem 0.48rem;
+  font-size: 0.68rem;
+}
+.card-studio textarea {
+  width: 100%;
+  background: rgba(2, 6, 23, 0.78);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.48rem 0.65rem;
+  font-size: 0.82rem;
+  font-family: inherit;
+  resize: vertical;
+  user-select: text;
+}
+.card-studio #cardLinkOutput {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #7dd3fc;
+}
+.card-studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.2rem;
+}
+.card-studio-actions .act-btn { flex: 1 1 auto; text-align: center; }
+
+/* Live Miniature Card Preview inside Studio Modal */
+.card-mini-preview {
+  margin-top: 0.35rem;
+  border-radius: 16px;
+  padding: 0.72rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  text-align: center;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.card-mini-preview.card-style-c,
+.card-mini-preview.card-style-d { text-align: left; }
+.mini-prev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mini-prev-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+.mini-prev-stamp {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.64rem;
+  color: #7dd3fc;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(253, 230, 138, 0.3);
+}
+.card-mini-preview.card-style-c .mini-prev-stamp {
+  background: #9f1239;
+  color: #fff1f2;
+  border-color: rgba(254, 205, 211, 0.5);
+  border-radius: 4px;
+}
+.mini-prev-to { font-size: 0.86rem; font-weight: 700; color: #fef3c7; }
+.mini-prev-msg { font-size: 0.78rem; color: rgba(248, 250, 252, 0.92); line-height: 1.5; word-break: break-word; }
+.mini-prev-from { font-size: 0.68rem; color: rgba(253, 230, 138, 0.82); text-align: right; }
 
 .gala-caption {
   margin-top: 2px;
@@ -1229,6 +1738,7 @@ body.spectator-mode .toast {
 
 @media (max-width: 400px) {
   .redteam-grid { grid-template-columns: 1fr; }
+  .card-form-grid { grid-template-columns: 1fr; }
   .tbc-brand-card { padding: 3px 6px 3px 4px; gap: 4px; }
   .tbc-mark { font-size: 0.64rem; padding: 0.16rem 0.38rem; }
   .tbc-gh-link { font-size: 0.62rem; padding: 0.12rem 0.34rem; }

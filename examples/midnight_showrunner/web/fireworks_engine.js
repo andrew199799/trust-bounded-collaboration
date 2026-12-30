@@ -451,6 +451,7 @@ export class FireworksCanvas {
   }
 
   _launchRocket(cue, padIndex = null) {
+    if (this.rockets.length >= 24) return;
     const targetX = (Number(cue.x) || 0.5) * this.width;
     const targetY = (Number(cue.y) || 0.28) * this.height;
     const startX = this._padOriginX(padIndex, targetX) + (Math.random() - 0.5) * 20;
@@ -683,6 +684,9 @@ export class FireworksCanvas {
       ? cue.shiftColor
       : palette[palette.length - 1];
     const count = Math.max(70, Math.min(820, Number(cue.particles) || 320));
+    if (this.particles.length + count > 6500) {
+      this.particles.splice(0, Math.max(0, this.particles.length + count - 6500));
+    }
     const vecs = this._shapeVectors(cue.shape || "chrysanthemum", count, cue);
 
     if (!droneOnly) {
