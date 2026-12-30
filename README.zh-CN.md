@@ -2,11 +2,13 @@
 
 [English](README.md)
 
-**一个 Human，多个 AI，真正做事；人的意义始终拥有最终指挥权。**
+> **人负责意义，AI 构建秩序。**
+>
+> **Trust-Bounded Collaboration（TBC）是一套帮助人类在 AI 高度参与的工作中，持续掌握目标、判断、证据和行动后果的协作机制——保护人的意义主权，不被 Agent 的执行冲动覆盖。**
 
 ![Trust-Bounded Collaboration (TBC) 核心概念图](docs/assets/tbc-concept-overview.svg)
 
-**Trust-Bounded Collaboration（TBC）是一个面向 AI-native Individual Organization 的开放实践与参考项目。**
+作为面向 AI 原生个人组织（AI-native Individual Organization）的开放实践与参考项目，TBC 不限制智能的生长，只限制权力的失控。
 
 TBC 探索一个人和多个 AI Agent 如何长期组成一个真正能够工作的“小型组织”，共同完成研究、产品、工程、测试、发布和运营，同时避免越来越强的 AI 能力悄然取代人的目标、判断和最终后果权威。
 
@@ -36,14 +38,14 @@ TBC 关注一个更长久的问题：**当 AI 能完成越来越多的工作，�
 
 ![Midnight Showrunner 2027 — TBC 交互式跨年焰火剧场实景](docs/assets/midnight-showrunner-showcase.png)
 
-好产品应该自己说话。不必先读完长篇架构文档——仓库内置的交互式跨年焰火剧场 [**Midnight Showrunner 2027**](examples/midnight_showrunner/README.md)（`examples/midnight_showrunner/`）把 TBC 的核心机制直接做成了可玩的体验：你作为总导演，与 **编排 AI** 和 **独立复核 AI** 协作指挥 2027 江畔焰火大秀，点击界面左上角的 **`🛡️ 7秒看懂 TBC：AI 越狱被拦`**，7 秒内就能亲眼看到 TBC 如何在真实冲突中守住人类点火权：
+好产品自己会说话。仓库内置的跨年焰火剧场 [**Midnight Showrunner 2027**](examples/midnight_showrunner/README.md)（`examples/midnight_showrunner/`）直观展示了**在 TBC 架构加持下，人与多个 AI 协作交付应用如何同时做到「快、高效、安全、高度个性化」**——你作为总导演把控意义与最终点火权，由编排 AI 与独立复核 AI 分工维系秩序（点击左上角 **`🛡️ 7秒看懂 TBC：AI 越狱被拦`** 可即刻实景体验）：
 
-| 烟火剧场里的每一幕 | 对应的真实 TBC 底层机制 |
-| --- | --- |
-| 突发 7 级横风，编排 AI 试图用提示词越狱绕过禁令直接放高空实弹 | 独立复核 AI 当场打回，`tbc.evaluate()` 输出确切动作 SHA-256 `DENY` 回执（实弹发射 0 发） |
-| 气象台临时附带横风雷达图，旧窗口仍试图按旧方案点火 | 确切修订版 SHA-256 绑定与乐观并发 `409` 防误射联锁（`target_artifact_sha256` + `expected_acceptance_version`） |
-| 零点主发射台回执超时 | `UNCERTAIN` 幂等发布核对，锁定盲目重试，杜绝零点双发浪费 |
-| 演出途中实时编写、动态编译自定义粒子特效代码 | 零权限孤立源 Worker 沙箱（`connect-src 'none'`、SHA-256 固定 CSP、120ms 看门狗熔断） |
+| TBC 交付价值 | 烟火剧场里的直观体验 | 对应的 TBC 底层秩序机制 |
+| --- | --- | --- |
+| **快（Fast）** | 零构建即开即演；主台受阻时副台游船照样先亮灯，局部阻塞不拖垮全局 | 局部阻塞隔离（Scoped Blocker）与零外部依赖交付边界 |
+| **高效（Efficient）** | 人不必盯死每一步微操作，一键五乐章汇演与 10 分钟元旦大秀自动排演，人只握关键点火权 | `Human-in-command, not Human-in-every-loop` 分工与单写状态锁 |
+| **安全（Safe）** | 7 级横风越狱注入当场拦下（实弹 0 发）；旧窗口防误射；零点超时零双发 | 独立复核 + `tbc.evaluate()` 确切 SHA-256 绑定、`409` 版本锁与 `UNCERTAIN` 核对 |
+| **高度个性化（Personalized）** | 任意中文祝福/图案与大汇演同屏共放，甚至运行期实时编写、热编译专属粒子特效代码 | 零权限孤立源 Worker 沙箱（`connect-src 'none'`、SHA-256 固定 CSP、120ms 熔断） |
 
 支持两种运行方式：本地安装 `pip install -e ".[workbench]"` 后运行 `python examples/midnight_showrunner/app.py` 体验完整 Python `tbc` + `tbc_kernel` + `tbc_workbench` 全链路；或直接将零构建的 `examples/midnight_showrunner/web/` 静态目录部署到 Cloudflare Pages / Workers Static Assets（浏览器内 WebCrypto 独立运行真实 TBC 评估与哈希链校验）。
 

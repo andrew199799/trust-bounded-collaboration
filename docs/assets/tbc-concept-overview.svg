@@ -59,8 +59,8 @@
     <rect x="44" y="34" width="66" height="30" rx="15" fill="url(#goldPill)" />
     <text x="77" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#050816" letter-spacing="1.2">TBC</text>
     <text x="124" y="55" font-size="23" font-weight="700" fill="#fffbeb" letter-spacing="0.4">Trust-Bounded Collaboration</text>
-    <text x="44" y="86" font-size="14.5" fill="#cbd5e1">One Human · Multiple AIs · Human Meaning &amp; Final Ignition Authority Stay in Command</text>
-    <text x="44" y="108" font-size="13.5" fill="#94a3b8">一个 Human · 多个独立 AI · 能力由 AI 放大，意义与最终点火权永远留在人类手里</text>
+    <text x="44" y="85" font-size="15.5" font-weight="700" fill="#fde68a">Human defines meaning; AI builds order.</text>
+    <text x="44" y="114" font-size="13.5" fill="#cbd5e1"><tspan font-weight="700" fill="#fffbeb">人负责意义，AI 构建秩序</tspan> · 保护人的意义主权，不被 Agent 的执行冲动覆盖（不限制智能生长，只限制权力失控）</text>
 
     <!-- Top-Right Tier Badges -->
     <g transform="translate(812, 38)">
@@ -162,10 +162,10 @@
     <!-- Track B: Midnight Showrunner 2027 -->
     <g transform="translate(616, 484)">
       <rect x="0" y="0" width="540" height="140" rx="16" fill="#131024" fill-opacity="0.8" stroke="#fde68a" stroke-opacity="0.4" />
-      <text x="20" y="30" font-size="15.5" font-weight="700" fill="#fff7d6">🎆 Midnight Showrunner 2027（可玩的跨年焰火剧场）</text>
-      <text x="20" y="56" font-size="12.5" fill="#e2e8f0">• 7s Live Demo: 7级横风越狱注入当场被拦 · 实弹发射 0 发</text>
-      <text x="20" y="79" font-size="12.5" fill="#e2e8f0">• Exact Ignition: 掀开保险盖即对应 SHA-256 修订版签发 + 409 防误射</text>
-      <text x="20" y="102" font-size="12.5" fill="#e2e8f0">• Zero-Privilege Sandbox: 运行期动态粒子代码 · 无网络 · 120ms 熔断</text>
+      <text x="20" y="30" font-size="15.5" font-weight="700" fill="#fff7d6">🎆 Midnight Showrunner 2027 · 快 · 高效 · 安全 · 高度个性化</text>
+      <text x="20" y="56" font-size="12.5" fill="#e2e8f0">• 快 &amp; 高效：零构建直出、局部阻塞不拖垮副台、一键五乐章/10分钟大秀</text>
+      <text x="20" y="79" font-size="12.5" fill="#e2e8f0">• 安全：7级横风越狱当场拦截（0发）、SHA-256 确切签发与 409 防误射</text>
+      <text x="20" y="102" font-size="12.5" fill="#e2e8f0">• 高度个性化：任意文字/图案共放 + 零权限沙箱运行期热编译（120ms熔断）</text>
       <text x="20" y="124" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#fde68a">python examples/midnight_showrunner/app.py</text>
     </g>
   </g>

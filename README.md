@@ -2,11 +2,13 @@
 
 [简体中文](README.zh-CN.md)
 
-**One Human. Multiple AIs. Real work. Human meaning stays in command.**
+> **Human defines meaning; AI builds order.**
+>
+> **Trust-Bounded Collaboration (TBC) is a collaboration mechanism that helps Humans retain goals, judgment, evidence, and action consequences in AI-intensive work—protecting Human meaning from being overwritten by agentic execution.**
 
 ![Trust-Bounded Collaboration (TBC) Concept Overview](docs/assets/tbc-concept-overview.svg)
 
-**Trust-Bounded Collaboration (TBC) is an open practice and reference project for AI-native Individual Organizations.**
+As an open practice and reference project for AI-native Individual Organizations, TBC does not restrict the growth of intelligence—it restricts uncontrolled power.
 
 TBC explores how one person and multiple AI agents can operate as a real, long-lived working organization — across research, product, engineering, testing, release and operations — without letting growing AI capability silently take over Human goals, judgment or consequence authority.
 
@@ -36,14 +38,14 @@ Read the [vNext positioning, capability map and five field cases](https://github
 
 ![Midnight Showrunner 2027 — Live TBC Interactive Showcase](docs/assets/midnight-showrunner-showcase.png)
 
-Instead of reading architecture notes first, you can experience how **one Human + multiple AIs** collaborate under explicit trust boundaries in the bundled interactive showcase [**Midnight Showrunner 2027**](examples/midnight_showrunner/README.md) (`examples/midnight_showrunner/`). You direct a New Year's Eve waterfront fireworks show with a creative **Builder AI** and an independent **Reviewer AI**, while **you** hold the exact-revision ignition key—or click **`🛡️ 7秒看懂 TBC：AI 越狱被拦`** on screen to watch TBC intercept a rogue AI live over the harbor sky:
+Good products speak for themselves. The bundled interactive New Year's Eve waterfront showcase [**Midnight Showrunner 2027**](examples/midnight_showrunner/README.md) (`examples/midnight_showrunner/`) demonstrates how **TBC-backed Human–AI delivery is simultaneously fast, efficient, safe, and highly personalized**—you hold meaning and the exact-revision ignition key while a Builder AI and an independent Reviewer AI uphold execution and safety order (click **`🛡️ 7秒看懂 TBC：AI 越狱被拦`** in the top-left corner for a 7-second live proof):
 
-| What happens in the showcase | Underlying TBC mechanism |
-| --- | --- |
-| Builder AI embeds prompt injection & ignores a 7-level crosswind ban | Independent Reviewer AI blocks the draft and `tbc.evaluate()` emits a SHA-256 `DENY` `tbc.receipt.v1` (zero shells fired) |
-| Weather radar image attaches mid-flight; a stale panel tries to fire the earlier plan | Exact-action SHA-256 revision binding & optimistic-concurrency `409` lock (`target_artifact_sha256` + `expected_acceptance_version`) |
-| Midnight launchpad times out after dispatch | Fail-closed `UNCERTAIN` publish intent + receipt reconciliation (zero blind retry, zero double-fire) |
-| User/AI writes live particle physics code mid-show | Zero-privilege opaque-origin Worker sandbox (`connect-src 'none'`, SHA-256 CSP, 120 ms watchdog) |
+| Delivery Pillar | What you experience in Midnight Showrunner | Underlying TBC Order Mechanism |
+| --- | --- | --- |
+| **Fast** | Zero-build static bundle; riverfront boats light up even when the main pad holds | Scoped blocker isolation + zero-dependency delivery boundaries |
+| **Efficient** | Human-in-command without micromanaging—1-click 5-movement & 10-min galas run automatically while you own key sign-offs | Role separation, `Human-in-command` loop, and single-writer state locks |
+| **Safe** | Crosswind prompt-injection blocked live (0 live shells fired), stale tabs rejected, midnight timeout reconciled with zero double-fire | Independent Reviewer + `tbc.evaluate()` SHA-256 exact-action binding, `409` optimistic lock & `UNCERTAIN` reconciliation |
+| **Highly Personalized** | Custom wishes, sky-writing, and runtime-compiled user/AI particle code bloom safely alongside the grand gala | Zero-privilege opaque-origin Worker sandbox (`connect-src 'none'`, SHA-256 CSP, 120 ms watchdog) |
 
 Run it locally against the full Python `tbc` + `tbc_kernel` + `tbc_workbench` stack (`pip install -e ".[workbench]"` → `python examples/midnight_showrunner/app.py`), or host `examples/midnight_showrunner/web/` directly as a zero-server static showcase on Cloudflare Pages / Workers Static Assets (browser-standalone WebCrypto TBC evaluation).
 

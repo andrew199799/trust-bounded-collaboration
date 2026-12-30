@@ -446,14 +446,14 @@ async function runLiveTbcDrama() {
         { time: 1.15, x: 0.50, y: 0.34, shape: "text", text: "2027", colors: ["#fde68a", "#f6c453", "#ff6b9d"], particles: 520 },
       ],
     });
-    bumpHype(12, "🛡️ 这就是 TBC：AI 负责想象力，人类永远握紧点火权！");
+    bumpHype(12, "🛡️ 人负责意义，AI 构建秩序 · 保护人的意义主权不被覆盖！");
     await renderAll();
     updateTrustRelay(demoTask, { builder: "passed", reviewer: "passed", human: "passed" });
     showTheater({
       step: "TBC 实景演示 · 3 / 3 · 人类点火 ALLOW",
       state: "allow",
-      title: "👤 这就是 TBC：AI 释放创造力，人类握紧点火权",
-      desc: `安全改派低空光影并由人类确切签发（#${latestReceiptSeal?.shortHash || "allow"}），已写入防篡改 SHA-256 决策哈希链。`,
+      title: "👤 人负责意义，AI 构建秩序 · 快、高效、安全、高度个性化",
+      desc: `保护人的意义主权不被执行冲动覆盖 · 人类确切签发（#${latestReceiptSeal?.shortHash || "allow"}）写入 SHA-256 哈希链，同时支持任意文字与动态代码安全绽放。`,
       showInspect: true,
     });
     ui.tbcLiveDemoBtn.classList.remove("running");
@@ -1528,6 +1528,7 @@ ui.reportBtn.addEventListener("click", async () => {
   const grade = launched >= 3 && session.incidentsBlocked >= 1 ? "🏆 S 级传奇跨年总导演" : launched >= 1 ? "🌟 A 级王牌焰火指挥官" : "✨ 2027 跨年夜空见证官";
   ui.reportBody.replaceChildren();
   const lines = [
+    `核心原则：人负责意义，AI 构建秩序（快 · 高效 · 安全 · 高度个性化）`,
     `协作架构：TBC (Trust-Bounded Collaboration) · 1 位人类总导演 + 2 位独立 AI（编排 / 复核）`,
     `最终称号：${grade}`,
     `现场观众欢呼度：${hype}%`,

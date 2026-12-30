@@ -2,11 +2,13 @@
 
 ![Midnight Showrunner 2027 — Live TBC Interactive Showcase](../../docs/assets/midnight-showrunner-showcase.png)
 
-**Midnight Showrunner 2027** is a New Year's Eve waterfront fireworks & drone light show game
-built on top of **Trust-Bounded Collaboration (TBC `1.1.0`)** (L1 `tbc` Core is `stable`; L2
-`tbc_kernel` and L3 `tbc_workbench` are `experimental`). Run from a repository checkout (this
-interactive showcase is intentionally excluded from the minimal PyPI wheel/sdist to keep base
-installs tiny and zero-dependency).
+**Midnight Showrunner 2027** demonstrates what **TBC-backed application delivery** looks like in
+practice: **fast, efficient, safe, and highly personalized**—embodying TBC's core principle
+**「人负责意义，AI 构建秩序」 (*Human defines meaning; AI builds order*)** on top of
+**Trust-Bounded Collaboration (TBC `1.1.0`)** (L1 `tbc` Core is `stable`; L2 `tbc_kernel` and L3
+`tbc_workbench` are `experimental`). Run from a repository checkout (this interactive showcase is
+intentionally excluded from the minimal PyPI wheel/sdist to keep base installs tiny and
+zero-dependency).
 
 Play as the New Year's Eve Show Director collaborating with two distinct AI roles—a creative
 **Pyro Choreographer (Builder)** and an independent **Safety Director (Reviewer)**—to orchestrate
