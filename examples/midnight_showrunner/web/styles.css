@@ -228,16 +228,46 @@ html, body {
   letter-spacing: 0.16em;
   color: #fff7d6;
   text-shadow: 0 0 18px rgba(246, 196, 83, 0.55), 0 2px 10px rgba(0, 0, 0, 0.8);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.16s ease, text-shadow 0.16s ease;
+}
+.countdown-clock:hover {
+  transform: scale(1.03);
+  text-shadow: 0 0 24px rgba(250, 204, 21, 0.85), 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+.clock-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: rgba(226, 232, 240, 0.72);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+.gale-alert {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fecdd3;
+  background: rgba(159, 18, 57, 0.52);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(251, 113, 133, 0.65);
+  border-radius: 999px;
+  padding: 0.16rem 0.78rem;
+  box-shadow: 0 0 16px rgba(244, 63, 94, 0.35);
+  white-space: nowrap;
 }
 .act-dots {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   pointer-events: auto;
 }
 .act-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   border: 1px solid rgba(253, 230, 138, 0.45);
   background: rgba(15, 23, 42, 0.45);
@@ -1404,8 +1434,8 @@ body.card-mode .gala-caption { display: none; }
 }
 
 body.countdown-active .stage-header .countdown-clock,
-body.countdown-active .stage-header .act-dots,
-body.countdown-active .stage-header .stage-whisper {
+body.countdown-active .stage-header .clock-label,
+body.countdown-active .stage-header .gale-alert {
   opacity: 0;
   pointer-events: none;
 }
@@ -1428,8 +1458,8 @@ body.spectator-mode .tbc-brand-wrap,
 body.spectator-mode .tbc-theater-card,
 body.spectator-mode .corner-secondary,
 body.spectator-mode .countdown-clock,
-body.spectator-mode .act-dots,
-body.spectator-mode .stage-whisper,
+body.spectator-mode .clock-label,
+body.spectator-mode .gale-alert,
 body.spectator-mode .bottom-stage,
 body.spectator-mode .midnight-dock,
 body.spectator-mode .toast {
