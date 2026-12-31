@@ -826,6 +826,13 @@ body.card-mode .gala-caption { display: none; }
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.72rem;
   color: #7dd3fc;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.card-link-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .card-studio-actions {
   display: flex;
@@ -834,6 +841,38 @@ body.card-mode .gala-caption { display: none; }
   padding-top: 0.2rem;
 }
 .card-studio-actions .act-btn { flex: 1 1 auto; text-align: center; }
+
+/* Rendered PNG Poster Modal */
+.poster-modal-card {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.poster-img-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(253, 230, 138, 0.25);
+  border-radius: 14px;
+  padding: 8px;
+}
+.poster-preview-img {
+  width: 100%;
+  max-height: 58dvh;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+  user-select: auto;
+  -webkit-touch-callout: default;
+}
+.poster-tip {
+  font-size: 0.74rem;
+  color: #fde68a;
+  text-align: center;
+  line-height: 1.45;
+}
 
 /* Live Miniature Card Preview inside Studio Modal */
 .card-mini-preview {

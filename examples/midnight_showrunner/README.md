@@ -47,6 +47,8 @@ bottom bar, or click any golden/crimson **`TBC 回执 #...`** seal pill to inspe
   Built-in `⏳ 跨年倒计时` mode anchored to `2027-01-01T00:00:00+08:00` with 12 ceremonial bell
   chimes, automatic transition into a 10-minute rotating-theme gala with co-blooming personalized
   wishes, and an instant 15-second rehearsal trigger (`?simulate_midnight=15` or the in-app button).
+- **4-Skin Shareable 2027 Greeting Cards, QR Poster & Optional 6-Char Edge Short Links (`web/card_poster.js`, `web/qr_encoder.js`, `cloudflare/worker.js`):**
+  Customize a personal New Year blessing in 4 skins (*Cinema Glass Gold*, *Crimson Wax Seal*, *Ink & Gold Poem*, *Black-Gold VIP Ticket* with deterministic WebCrypto SHA-256 `TBC-PASS`), export a `1080×1620` Retina PNG poster with an embedded zero-dependency ISO/IEC 18004 QR code, or generate 6-char short links (`/c/<id>`) with dynamic per-friend OpenGraph cards via the optional Cloudflare Worker + KV entrypoint (gracefully falling back to compact `#c=...` Base64URL hash links offline).
 - **Zero-Privilege Runtime Code Compilation Sandbox (`web/sandbox_runner.js`):**
   Static scanner + 8 KiB cap + opaque-origin `<iframe sandbox="allow-scripts">` (no
   `allow-same-origin`) with a SHA-256-pinned static bootstrap script (`connect-src 'none'`) and

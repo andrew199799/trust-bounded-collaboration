@@ -4,6 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>2027 零点焰火 · TBC 信任边界协作剧场 (Midnight Showrunner)</title>
+  <meta name="description" content="2027 跨年江畔焰火盛典与专属电子贺卡 · 人负责意义，AI 构建秩序（TBC Trust-Bounded Collaboration）。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎆 2027 跨年专属焰火贺卡 · 点亮你的夜空" />
+  <meta property="og:description" content="打开即享 2027 江畔焰火大秀与《新年好》交响配乐 · 亦可定制专属贺卡转发给好友。" />
+  <meta property="og:image" content="/og-card.png" />
+  <meta property="og:url" content="/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🎆 2027 跨年专属焰火贺卡 · 点亮你的夜空" />
+  <meta name="twitter:description" content="打开即享 2027 江畔焰火大秀与《新年好》交响配乐 · TBC 信任边界协作剧场。" />
+  <meta name="twitter:image" content="/og-card.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -413,14 +423,39 @@
       </div>
 
       <div class="gala-field">
-        <span class="gala-label">专属转发链接（点开即入纯享模式，朋友可随时退出探索）</span>
-        <input id="cardLinkOutput" type="text" readonly />
+        <span class="gala-label">专属转发链接（支持 6 位超短链 + 动态卡片标题；离线自动退回紧凑短码）</span>
+        <div class="card-link-row">
+          <input id="cardLinkOutput" type="text" readonly />
+          <button id="cardShortenBtn" type="button" class="act-btn cyan" title="生成 6 位超短链接与微信/社交动态标题卡片">🔗 生成短链</button>
+        </div>
       </div>
 
       <div class="card-studio-actions">
-        <button id="cardCopyBtn" type="button" class="act-btn gold">📋 复制贺卡文案与链接</button>
-        <button id="cardShareBtn" type="button" class="act-btn cyan hidden">📤 手机直接分享</button>
-        <button id="cardPreviewBtn" type="button" class="act-btn ghost">👁️ 预览朋友打开效果</button>
+        <button id="cardPosterBtn" type="button" class="act-btn gold">🖼️ 生成海报贺卡图（带二维码）</button>
+        <button id="cardCopyBtn" type="button" class="act-btn primary">📋 复制短链与文案</button>
+        <button id="cardShareBtn" type="button" class="act-btn cyan hidden">📤 手机分享</button>
+        <button id="cardPreviewBtn" type="button" class="act-btn ghost">👁️ 预览效果</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rendered High-Res PNG Greeting Card Poster Modal (WeChat Long-Press & Download Ready!) -->
+  <div id="posterModal" class="modal hidden" aria-label="2027 高清海报贺卡图">
+    <div class="modal-card poster-modal-card">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-badge">1080×1620 PNG · 内置专属二维码</span>
+          <h2>🖼️ 专属焰火贺卡海报已生成</h2>
+        </div>
+        <button id="closePosterModalBtn" type="button" class="mini-x">✕</button>
+      </div>
+      <div class="poster-img-wrap">
+        <img id="posterImg" class="poster-preview-img" alt="2027 专属焰火贺卡海报" />
+      </div>
+      <div id="posterTip" class="poster-tip">📱 微信 / 手机直接长按上方图片即可保存或转发给朋友（好友长按识别二维码直入纯享焰火）</div>
+      <div class="card-studio-actions">
+        <button id="posterDownloadBtn" type="button" class="act-btn gold">⬇️ 保存高清贺卡图 (PNG)</button>
+        <button id="posterShareBtn" type="button" class="act-btn cyan hidden">📤 直接分享图片</button>
       </div>
     </div>
   </div>
