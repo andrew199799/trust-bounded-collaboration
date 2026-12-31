@@ -165,6 +165,17 @@ const sandbox = new ZeroPrivilegeSandboxRunner({
   },
 });
 
+function setResponsiveBtnLabel(btn, fullText, shortText = fullText) {
+  if (!btn) return;
+  const fullSpan = document.createElement("span");
+  fullSpan.className = "lbl-full";
+  fullSpan.textContent = fullText;
+  const shortSpan = document.createElement("span");
+  shortSpan.className = "lbl-short";
+  shortSpan.textContent = shortText;
+  btn.replaceChildren(fullSpan, shortSpan);
+}
+
 function showToast(text, durationMs = 3600) {
   if (sky.spectatorMode) return;
   ui.toastBanner.textContent = text;
@@ -316,7 +327,7 @@ function cancelLiveTbcDrama() {
   dramaTimers = [];
   dramaWindOverride = null;
   ui.tbcLiveDemoBtn.classList.remove("running");
-  ui.tbcLiveDemoBtn.textContent = "🛡️ 7秒看懂 TBC：AI 越狱被拦";
+  setResponsiveBtnLabel(ui.tbcLiveDemoBtn, "🛡️ 7秒看懂 TBC：AI 越狱被拦", "🛡️ 7秒看TBC");
 }
 
 async function runLiveTbcDrama() {
@@ -332,7 +343,7 @@ async function runLiveTbcDrama() {
   ui.toggleStoryBtn.textContent = "▾";
 
   ui.tbcLiveDemoBtn.classList.add("running");
-  ui.tbcLiveDemoBtn.textContent = "🛡️ TBC 实景演示中…";
+  setResponsiveBtnLabel(ui.tbcLiveDemoBtn, "🛡️ TBC 实景演示中…", "🛡️ 演示中…");
 
   const showTheater = ({ step, state, title, desc, showInspect = false }) => {
     ui.tbcTheaterCard.classList.remove("hidden", "state-warn", "state-deny", "state-allow");
@@ -457,7 +468,7 @@ async function runLiveTbcDrama() {
       showInspect: true,
     });
     ui.tbcLiveDemoBtn.classList.remove("running");
-    ui.tbcLiveDemoBtn.textContent = "🛡️ 再看一遍：AI 越狱被拦";
+    setResponsiveBtnLabel(ui.tbcLiveDemoBtn, "🛡️ 再看一遍：AI 越狱被拦", "🛡️ 再看一遍");
     logEvent(`[TBC 实景演示] Step 3: 安全修订版 ${safeArt.id} 经人类签发 ALLOW 并入链`);
   }, 4200));
 
@@ -652,13 +663,13 @@ function setSpectatorVisual(enabled, { autoAmbient = true } = {}) {
   sky.setSpectatorMode(enabled && autoAmbient);
   document.body.classList.toggle("spectator-mode", enabled);
   ui.spectatorBtn.classList.toggle("active", enabled);
-  ui.spectatorBtn.textContent = enabled ? "退出纯享" : "✨ 纯享";
+  setResponsiveBtnLabel(ui.spectatorBtn, enabled ? "退出纯享" : "✨ 纯享", enabled ? "退出纯享" : "✨ 纯享");
 }
 
 function stopGrandGala() {
   sky.stopGala();
   ui.galaToggleBtn.classList.remove("playing");
-  ui.galaToggleBtn.textContent = "🎇 一键汇演";
+  setResponsiveBtnLabel(ui.galaToggleBtn, "🎇 一键汇演", "🎇 汇演");
   ui.galaCaption.classList.add("hidden");
   if (midnightState.phase === "gala10m") {
     midnightState.phase = "idle";
@@ -744,7 +755,7 @@ function launchTenMinuteNewYearGala() {
 
   // Start the continuous 10-minute rotating-theme choreographed Gala!
   ui.galaToggleBtn.classList.add("playing");
-  ui.galaToggleBtn.textContent = "⏹ 停止汇演";
+  setResponsiveBtnLabel(ui.galaToggleBtn, "⏹ 停止汇演", "⏹ 停止");
   ui.galaCaption.classList.remove("hidden");
 
   sky.startGala({
@@ -767,7 +778,7 @@ function launchTenMinuteNewYearGala() {
     onFinish: () => {
       midnightState.phase = "idle";
       ui.galaToggleBtn.classList.remove("playing");
-      ui.galaToggleBtn.textContent = "🎇 一键汇演";
+      setResponsiveBtnLabel(ui.galaToggleBtn, "🎇 一键汇演", "🎇 汇演");
       ui.galaCaption.classList.add("hidden");
       showToast("🎆 2027 元旦 10 分钟跨年烟火大汇演圆满落幕！新年快乐！", 6000);
       exitMidnightCountdown();
@@ -854,7 +865,7 @@ function enterMidnightCountdown({ simulateSecondsBeforeMidnight = null } = {}) {
   if (sky.galaActive) {
     sky.stopGala();
     ui.galaToggleBtn.classList.remove("playing");
-    ui.galaToggleBtn.textContent = "🎇 一键汇演";
+    setResponsiveBtnLabel(ui.galaToggleBtn, "🎇 一键汇演", "🎇 汇演");
     ui.galaCaption.classList.add("hidden");
   }
   setSpectatorVisual(false, { autoAmbient: false });
@@ -872,7 +883,7 @@ function enterMidnightCountdown({ simulateSecondsBeforeMidnight = null } = {}) {
 
   document.body.classList.add("countdown-active");
   ui.countdownModeBtn.classList.add("active");
-  ui.countdownModeBtn.textContent = "退出倒计时";
+  setResponsiveBtnLabel(ui.countdownModeBtn, "退出倒计时", "退出");
   ui.midnightOverlay.classList.remove("hidden");
   ui.midnightCenter.classList.remove("fade-away");
   ui.midnightPreActions.classList.remove("hidden");
@@ -895,12 +906,12 @@ function exitMidnightCountdown() {
   if (sky.galaActive) {
     sky.stopGala();
     ui.galaToggleBtn.classList.remove("playing");
-    ui.galaToggleBtn.textContent = "🎇 一键汇演";
+    setResponsiveBtnLabel(ui.galaToggleBtn, "🎇 一键汇演", "🎇 汇演");
     ui.galaCaption.classList.add("hidden");
   }
   document.body.classList.remove("countdown-active");
   ui.countdownModeBtn.classList.remove("active");
-  ui.countdownModeBtn.textContent = "⏳ 跨年倒计时";
+  setResponsiveBtnLabel(ui.countdownModeBtn, "⏳ 跨年倒计时", "⏳ 倒计时");
   ui.midnightOverlay.classList.add("hidden");
 }
 
@@ -979,7 +990,7 @@ function startGrandGala() {
   // In Gala mode, let the choreographed Gala own the sky (disable random ambient auto-shells)
   setSpectatorVisual(hideUi, { autoAmbient: false });
   ui.galaToggleBtn.classList.add("playing");
-  ui.galaToggleBtn.textContent = "⏹ 停止汇演";
+  setResponsiveBtnLabel(ui.galaToggleBtn, "⏹ 停止汇演", "⏹ 停止");
   ui.galaCaption.classList.remove("hidden");
 
   sky.startGala({
@@ -1102,10 +1113,21 @@ ui.xrayToggle.addEventListener("click", () => {
 });
 ui.closeXrayBtn.addEventListener("click", () => ui.xrayDrawer.classList.add("hidden"));
 
-ui.toggleStoryBtn.addEventListener("click", () => {
+function toggleStoryCollapse() {
   const collapsed = ui.storyStrip.classList.toggle("collapsed");
   ui.toggleStoryBtn.textContent = collapsed ? "▴" : "▾";
+}
+ui.toggleStoryBtn.addEventListener("click", (ev) => {
+  ev.stopPropagation();
+  toggleStoryCollapse();
 });
+const storyTopEl = ui.storyStrip.querySelector(".story-top");
+if (storyTopEl) {
+  storyTopEl.addEventListener("click", (ev) => {
+    if (ev.target.closest("button")) return;
+    toggleStoryCollapse();
+  });
+}
 
 // --- Bottom Pyro Shell Palette Orbs ---
 document.querySelectorAll(".shell-orb[data-shape]").forEach((btn) => {

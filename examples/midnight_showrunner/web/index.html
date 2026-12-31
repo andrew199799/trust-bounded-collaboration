@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>2027 零点焰火 · TBC 信任边界协作剧场 (Midnight Showrunner)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -31,7 +31,7 @@
       type="button"
       class="fab-pill tbc-demo-btn"
       title="7 秒实景演示：编排 AI 试图越狱违禁，独立复核当场拦截，最终人类握紧点火权并生成 SHA-256 确切回执"
-    >🛡️ 7秒看懂 TBC：AI 越狱被拦</button>
+    ><span class="lbl-full">🛡️ 7秒看懂 TBC：AI 越狱被拦</span><span class="lbl-short">🛡️ 7秒看TBC</span></button>
   </div>
 
   <!-- Ethereal Borderless Top-Center Stage Clock & 4-Act Star Dots -->
@@ -49,15 +49,19 @@
     <div id="galaCaption" class="gala-caption hidden"></div>
   </header>
 
-  <!-- Subtle Floating Corner Icons (Top-Right) -->
+  <!-- Subtle Floating Corner Icons (Top-Right; splits into clean 2 rows on mobile) -->
   <div class="corner-controls">
-    <button id="countdownModeBtn" type="button" class="fab-pill countdown-btn" title="全屏 2027 元旦上海时间（UTC+8）跨年倒计时 + 12 声钟鸣 + 10 分钟汇演">⏳ 跨年倒计时</button>
-    <button id="galaToggleBtn" type="button" class="fab-pill gala-btn" title="一键开启五乐章跨年大型焰火汇演">🎇 一键汇演</button>
-    <button id="galaSettingsBtn" type="button" class="fab-icon" title="汇演主题、曲目与零点预演设置">⚙️</button>
-    <button id="spectatorBtn" type="button" class="fab-pill" title="纯享观赏模式：隐藏全部界面">✨ 纯享</button>
-    <button id="soundToggle" type="button" class="fab-icon" title="音效开关">🔊</button>
-    <button id="reportBtn" type="button" class="fab-icon" title="2027 跨年纪念战报">🏆</button>
-    <button id="xrayToggle" type="button" class="fab-icon subtle" title="掀开引擎盖：TBC 底层回执与挑刺台">🔧</button>
+    <div class="corner-group corner-primary">
+      <button id="galaToggleBtn" type="button" class="fab-pill gala-btn" title="一键开启五乐章跨年大型焰火汇演"><span class="lbl-full">🎇 一键汇演</span><span class="lbl-short">🎇 汇演</span></button>
+      <button id="spectatorBtn" type="button" class="fab-pill" title="纯享观赏模式：隐藏全部界面"><span class="lbl-full">✨ 纯享</span><span class="lbl-short">✨ 纯享</span></button>
+      <button id="soundToggle" type="button" class="fab-icon" title="音效开关">🔊</button>
+      <button id="galaSettingsBtn" type="button" class="fab-icon" title="汇演主题、曲目与零点预演设置">⚙️</button>
+    </div>
+    <div class="corner-group corner-secondary">
+      <button id="countdownModeBtn" type="button" class="fab-pill countdown-btn" title="全屏 2027 元旦上海时间（UTC+8）跨年倒计时 + 12 声钟鸣 + 10 分钟汇演"><span class="lbl-full">⏳ 跨年倒计时</span><span class="lbl-short">⏳ 倒计时</span></button>
+      <button id="reportBtn" type="button" class="fab-icon" title="2027 跨年纪念战报">🏆</button>
+      <button id="xrayToggle" type="button" class="fab-icon subtle" title="掀开引擎盖：TBC 底层回执与挑刺台">🔧</button>
+    </div>
   </div>
 
   <!-- Full-Screen 2027 Shanghai Time (UTC+8) New Year Countdown Overlay (Transparent over WebGL2 Sky!) -->
