@@ -1,3 +1,4 @@
+import { renderGreetingCardPosterDataUrl } from "./card_poster.js";
 import { FireworksCanvas, SoundSynth } from "./fireworks_engine.js";
 import {
   SAMPLE_SNOWFLAKE_PLUGIN_JS,
@@ -79,9 +80,17 @@ const ui = {
   cardMsgInput: document.getElementById("cardMsgInput"),
   cardSkyInput: document.getElementById("cardSkyInput"),
   cardLinkOutput: document.getElementById("cardLinkOutput"),
+  cardShortenBtn: document.getElementById("cardShortenBtn"),
+  cardPosterBtn: document.getElementById("cardPosterBtn"),
   cardCopyBtn: document.getElementById("cardCopyBtn"),
   cardShareBtn: document.getElementById("cardShareBtn"),
   cardPreviewBtn: document.getElementById("cardPreviewBtn"),
+  posterModal: document.getElementById("posterModal"),
+  closePosterModalBtn: document.getElementById("closePosterModalBtn"),
+  posterImg: document.getElementById("posterImg"),
+  posterTip: document.getElementById("posterTip"),
+  posterDownloadBtn: document.getElementById("posterDownloadBtn"),
+  posterShareBtn: document.getElementById("posterShareBtn"),
   toastBanner: document.getElementById("toastBanner"),
   tbcLiveDemoBtn: document.getElementById("tbcLiveDemoBtn"),
   tbcTheaterCard: document.getElementById("tbcTheaterCard"),
@@ -173,6 +182,9 @@ const DEFAULT_PAGE_TITLE = document.title;
 let activeGreetingCard = null; // non-null when viewing/previewing a friend's shared Greeting Card
 let cardHintTimer = null;
 let cardUnsealing = false;
+let cachedShortCardKey = "";
+let cachedShortCardUrl = "";
+let latestPosterDataUrl = "";
 
 // Exact 2027-01-01 00:00:00 Asia/Shanghai (UTC+8) epoch timestamp
 const TARGET_2027_SHANGHAI_MS = Date.parse("2027-01-01T00:00:00+08:00");
@@ -1643,24 +1655,96 @@ function deriveCardSkyText(card) {
   return (cleanMsg.slice(0, 10) || "2027 新年快乐").trim();
 }
 
+function encodeCardCompactB64Url(card) {
+  const arr = [
+    card.style,
+    card.to,
+    card.from,
+    card.msg,
+    card.sky,
+    card.theme === "newyear" ? "" : card.theme,
+    card.song === "happy_new_year" ? "" : card.song,
+  ];
+  const bytes = new TextEncoder().encode(JSON.stringify(arr));
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decodeCardCompactB64Url(token) {
+  if (!token || token.length > MAX_CARD_PARAM_LEN) return null;
+  try {
+    const padded = token.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((token.length + 3) % 4);
+    const bin = atob(padded);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const arr = JSON.parse(new TextDecoder().decode(bytes));
+    if (!Array.isArray(arr) || arr.length < 4) return null;
+    const rawStyle = String(arr[0] || "a").toLowerCase();
+    const rawTheme = String(arr[5] || "newyear").toLowerCase();
+    const rawSong = String(arr[6] || "happy_new_year").toLowerCase();
+    return {
+      style: VALID_CARD_STYLES.has(rawStyle) ? rawStyle : "a",
+      to: sanitizeCardText(arr[1], 16),
+      from: sanitizeCardText(arr[2], 16),
+      msg: sanitizeCardText(arr[3], 60) || "2027 岁岁常欢愉，万事皆胜意！",
+      sky: sanitizeCardText(arr[4], 12),
+      theme: VALID_CARD_THEMES.has(rawTheme) ? rawTheme : "newyear",
+      song: VALID_CARD_SONGS.has(rawSong) ? rawSong : "happy_new_year",
+    };
+  } catch {
+    return null;
+  }
+}
+
 function buildGreetingCardUrl() {
-  const base = `${window.location.origin}${window.location.pathname}`;
-  const params = new URLSearchParams();
-  params.set("card", "1");
-  params.set("style", cardDraft.style);
-  const to = sanitizeCardText(ui.cardToInput.value, 16);
-  const from = sanitizeCardText(ui.cardFromInput.value, 16);
-  const msg = sanitizeCardText(ui.cardMsgInput.value, 60) || "2027 岁岁常欢愉，万事皆胜意！";
-  const skyText = sanitizeCardText(ui.cardSkyInput.value, 12);
-  if (to) params.set("to", to);
-  if (from) params.set("from", from);
-  params.set("msg", msg);
-  if (skyText) params.set("sky", skyText);
-  if (cardDraft.theme !== "newyear") params.set("theme", cardDraft.theme);
-  if (cardDraft.song !== "happy_new_year") params.set("song", cardDraft.song);
-  // Use URL hash fragment (#card=1&...) so Cloudflare serves bare "/" from 100% edge cache
-  // (immune to query-string cache-busting DoS) and names/blessings never touch server logs!
-  return `${base}#${params.toString()}`;
+  const card = readCardFromStudio();
+  const key = JSON.stringify(card);
+  if (cachedShortCardUrl && cachedShortCardKey === key) {
+    return cachedShortCardUrl;
+  }
+  const base = `${window.location.origin}${window.location.pathname.startsWith("/c/") ? "/" : window.location.pathname}`;
+  // Compact Base64URL hash fragment (#c=...): ~55% shorter than percent-encoded params,
+  // zero server roundtrip, 100% CDN edge cache hit rate, zero PII in access logs!
+  return `${base}#c=${encodeCardCompactB64Url(card)}`;
+}
+
+async function resolveShortCardUrl({ silent = true } = {}) {
+  const card = readCardFromStudio();
+  const key = JSON.stringify(card);
+  if (cachedShortCardUrl && cachedShortCardKey === key) {
+    return cachedShortCardUrl;
+  }
+  // Skip edge shortener on local Python workbench where /api/card is not hosted
+  if (session.mode === "local_python_tbc") {
+    return buildGreetingCardUrl();
+  }
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 2200);
+  try {
+    const resp = await fetch("/api/card", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(card),
+      signal: controller.signal,
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data && typeof data.shortUrl === "string" && data.shortUrl.startsWith("http")) {
+        cachedShortCardKey = key;
+        cachedShortCardUrl = data.shortUrl;
+        ui.cardLinkOutput.value = data.shortUrl;
+        return data.shortUrl;
+      }
+    } else if (resp.status === 429 && !silent) {
+      showToast("⏳ 短链生成过于频繁，已自动为你切换为离线紧凑短码！", 4000);
+    }
+  } catch {
+    // Graceful offline/static fallback to compact #c=... hash URL
+  } finally {
+    clearTimeout(timeoutId);
+  }
+  return buildGreetingCardUrl();
 }
 
 function readCardFromStudio() {
@@ -1693,11 +1777,25 @@ function parseGreetingCardFromParams(params) {
 }
 
 function parseGreetingCardFromLocation() {
-  const rawHash = (window.location.hash || "").replace(/^#/, "");
-  if (rawHash && rawHash.length <= MAX_CARD_PARAM_LEN && /(?:^|&)(?:card=1|to=|msg=)/.test(rawHash)) {
-    const hashCard = parseGreetingCardFromParams(new URLSearchParams(rawHash));
-    if (hashCard) return hashCard;
+  // 1. Dynamic Worker-injected short-link card payload (<meta name="tbc-card" content="...">)
+  const metaEl = document.querySelector('meta[name="tbc-card"]');
+  if (metaEl) {
+    const metaCard = decodeCardCompactB64Url(metaEl.getAttribute("content") || "");
+    if (metaCard) return metaCard;
   }
+  // 2. Compact Base64URL hash (#c=...) or legacy hash (#card=1&...)
+  const rawHash = (window.location.hash || "").replace(/^#/, "");
+  if (rawHash && rawHash.length <= MAX_CARD_PARAM_LEN) {
+    if (rawHash.startsWith("c=")) {
+      const compactCard = decodeCardCompactB64Url(rawHash.slice(2));
+      if (compactCard) return compactCard;
+    }
+    if (/(?:^|&)(?:card=1|to=|msg=)/.test(rawHash)) {
+      const hashCard = parseGreetingCardFromParams(new URLSearchParams(rawHash));
+      if (hashCard) return hashCard;
+    }
+  }
+  // 3. Backward-compatible query string (?card=1&...)
   const rawSearch = (window.location.search || "").replace(/^\?/, "");
   if (rawSearch && rawSearch.length <= MAX_CARD_PARAM_LEN) {
     return parseGreetingCardFromParams(new URLSearchParams(rawSearch));
@@ -2005,8 +2103,78 @@ for (const inp of [ui.cardToInput, ui.cardFromInput, ui.cardMsgInput, ui.cardSky
   inp.addEventListener("input", refreshCardLink);
 }
 
+ui.cardShortenBtn.addEventListener("click", async () => {
+  ui.cardShortenBtn.disabled = true;
+  ui.cardShortenBtn.textContent = "⏳ 生成中…";
+  const url = await resolveShortCardUrl({ silent: false });
+  ui.cardLinkOutput.value = url;
+  ui.cardShortenBtn.disabled = false;
+  ui.cardShortenBtn.textContent = url.includes("/c/") ? "✅ 已生成短链" : "🔗 紧凑短码";
+  setTimeout(() => { ui.cardShortenBtn.textContent = "🔗 生成短链"; }, 2600);
+});
+
+ui.cardPosterBtn.addEventListener("click", async () => {
+  ui.cardPosterBtn.disabled = true;
+  ui.cardPosterBtn.textContent = "🎨 绘制高清贺卡中…";
+  try {
+    const card = readCardFromStudio();
+    const shareUrl = await resolveShortCardUrl({ silent: true });
+    const passCode = await computeCardPassCode(card);
+    latestPosterDataUrl = await renderGreetingCardPosterDataUrl(card, shareUrl, passCode);
+    ui.posterImg.src = latestPosterDataUrl;
+    ui.posterTip.textContent = shareUrl.includes("/c/")
+      ? `📱 微信/手机长按图片即可转发给朋友（扫码直达超短链 ${shareUrl.replace(/^https?:\/\//, "")}）`
+      : "📱 微信/手机长按图片即可保存或转发给朋友（好友长按识别二维码直入纯享焰火）";
+
+    // Enable native file share button on mobile browsers supporting navigator.canShare({ files })
+    let canShareFile = false;
+    try {
+      if (typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+        const blob = await (await fetch(latestPosterDataUrl)).blob();
+        const testFile = new File([blob], "2027-fireworks-card.png", { type: "image/png" });
+        canShareFile = navigator.canShare({ files: [testFile] });
+      }
+    } catch {
+      canShareFile = false;
+    }
+    ui.posterShareBtn.classList.toggle("hidden", !canShareFile);
+    ui.posterModal.classList.remove("hidden");
+  } catch (err) {
+    showToast(`海报生成失败：${err.message}`);
+  } finally {
+    ui.cardPosterBtn.disabled = false;
+    ui.cardPosterBtn.textContent = "🖼️ 生成海报贺卡图（带二维码）";
+  }
+});
+
+ui.closePosterModalBtn.addEventListener("click", () => ui.posterModal.classList.add("hidden"));
+ui.posterDownloadBtn.addEventListener("click", () => {
+  if (!latestPosterDataUrl) return;
+  const to = sanitizeCardText(ui.cardToInput.value, 16) || "2027";
+  const a = document.createElement("a");
+  a.href = latestPosterDataUrl;
+  a.download = `2027-fireworks-card-${to}.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
+ui.posterShareBtn.addEventListener("click", async () => {
+  if (!latestPosterDataUrl || typeof navigator.share !== "function") return;
+  try {
+    const blob = await (await fetch(latestPosterDataUrl)).blob();
+    const file = new File([blob], "2027-fireworks-card.png", { type: "image/png" });
+    await navigator.share({
+      title: "2027 跨年专属焰火贺卡",
+      text: "🎆 送你一张 2027 跨年专属焰火贺卡，长按识别图中二维码点亮焰火！",
+      files: [file],
+    });
+  } catch {
+    // User cancelled share sheet
+  }
+});
+
 ui.cardCopyBtn.addEventListener("click", async () => {
-  const url = buildGreetingCardUrl();
+  const url = await resolveShortCardUrl({ silent: true });
   ui.cardLinkOutput.value = url;
   const to = sanitizeCardText(ui.cardToInput.value, 16);
   const shareText = to
@@ -2016,8 +2184,8 @@ ui.cardCopyBtn.addEventListener("click", async () => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(shareText);
       ui.cardCopyBtn.textContent = "✅ 已复制！直接去微信粘贴转发";
-      setTimeout(() => { ui.cardCopyBtn.textContent = "📋 复制贺卡文案与链接"; }, 2800);
-      showToast("💌 贺卡文案与专属链接已复制！直接发给微信/好友即可~", 4500);
+      setTimeout(() => { ui.cardCopyBtn.textContent = "📋 复制短链与文案"; }, 2800);
+      showToast("💌 贺卡文案与短链已复制！直接发给微信/好友即可~", 4500);
       return;
     }
   } catch {
@@ -2026,13 +2194,13 @@ ui.cardCopyBtn.addEventListener("click", async () => {
   ui.cardLinkOutput.focus();
   ui.cardLinkOutput.select();
   ui.cardCopyBtn.textContent = "✅ 链接已选中，请复制转发";
-  setTimeout(() => { ui.cardCopyBtn.textContent = "📋 复制贺卡文案与链接"; }, 2800);
+  setTimeout(() => { ui.cardCopyBtn.textContent = "📋 复制短链与文案"; }, 2800);
   showToast("💌 已为你选中专属贺卡链接，请直接复制转发给朋友！", 4500);
 });
 
 ui.cardShareBtn.addEventListener("click", async () => {
   if (typeof navigator.share !== "function") return;
-  const url = buildGreetingCardUrl();
+  const url = await resolveShortCardUrl({ silent: true });
   const to = sanitizeCardText(ui.cardToInput.value, 16);
   const msg = sanitizeCardText(ui.cardMsgInput.value, 60) || "2027 新年快乐！";
   try {

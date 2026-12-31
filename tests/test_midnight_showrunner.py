@@ -205,6 +205,7 @@ def test_showrunner_web_server_and_cloudflare_static_hygiene(tmp_path):
     index_html = (web_dir / "index.html").read_text(encoding="utf-8")
     for required_id in (
         "viewport-fit=cover",
+        'property="og:image"',
         'id="tbcBrandWrap"',
         'id="tbcLiveDemoBtn"',
         'id="tbcTheaterCard"',
@@ -212,6 +213,9 @@ def test_showrunner_web_server_and_cloudflare_static_hygiene(tmp_path):
         'id="receiptSealBtn"',
         'id="cardOpenBtn"',
         'id="cardModal"',
+        'id="cardShortenBtn"',
+        'id="cardPosterBtn"',
+        'id="posterModal"',
         'id="cardEnvelope"',
         'id="cardBanner"',
         'id="cardMsgInput"',
