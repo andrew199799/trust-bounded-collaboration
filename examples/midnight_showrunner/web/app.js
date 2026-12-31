@@ -51,6 +51,40 @@ const ui = {
   soundToggle: document.getElementById("soundToggle"),
   reportBtn: document.getElementById("reportBtn"),
   xrayToggle: document.getElementById("xrayToggle"),
+  cardOpenBtn: document.getElementById("cardOpenBtn"),
+  cardReplyBtn: document.getElementById("cardReplyBtn"),
+  cardBanner: document.getElementById("cardBanner"),
+  cardBannerMain: document.getElementById("cardBannerMain"),
+  cardBannerSub: document.getElementById("cardBannerSub"),
+  cardSkyHint: document.getElementById("cardSkyHint"),
+  cardEnvelope: document.getElementById("cardEnvelope"),
+  cardEnvelopeBox: document.getElementById("cardEnvelopeBox"),
+  cardWaxSealBtn: document.getElementById("cardWaxSealBtn"),
+  envBadge: document.getElementById("envBadge"),
+  envStamp: document.getElementById("envStamp"),
+  envTo: document.getElementById("envTo"),
+  envMsg: document.getElementById("envMsg"),
+  envFrom: document.getElementById("envFrom"),
+  envTicketFrom: document.getElementById("envTicketFrom"),
+  cardUnsealBtn: document.getElementById("cardUnsealBtn"),
+  cardSkipExploreBtn: document.getElementById("cardSkipExploreBtn"),
+  cardModal: document.getElementById("cardModal"),
+  closeCardModalBtn: document.getElementById("closeCardModalBtn"),
+  cardLivePreview: document.getElementById("cardLivePreview"),
+  miniPrevBadge: document.getElementById("miniPrevBadge"),
+  miniPrevStamp: document.getElementById("miniPrevStamp"),
+  miniPrevTo: document.getElementById("miniPrevTo"),
+  miniPrevMsg: document.getElementById("miniPrevMsg"),
+  miniPrevFrom: document.getElementById("miniPrevFrom"),
+  cardToInput: document.getElementById("cardToInput"),
+  cardQuickReplyChip: document.getElementById("cardQuickReplyChip"),
+  cardFromInput: document.getElementById("cardFromInput"),
+  cardMsgInput: document.getElementById("cardMsgInput"),
+  cardSkyInput: document.getElementById("cardSkyInput"),
+  cardLinkOutput: document.getElementById("cardLinkOutput"),
+  cardCopyBtn: document.getElementById("cardCopyBtn"),
+  cardShareBtn: document.getElementById("cardShareBtn"),
+  cardPreviewBtn: document.getElementById("cardPreviewBtn"),
   toastBanner: document.getElementById("toastBanner"),
   tbcLiveDemoBtn: document.getElementById("tbcLiveDemoBtn"),
   tbcTheaterCard: document.getElementById("tbcTheaterCard"),
@@ -129,6 +163,19 @@ const galaConfig = {
   theme: "newyear",
   intensity: "grand",
 };
+
+const VALID_CARD_STYLES = new Set(["a", "b", "c", "d"]);
+const VALID_CARD_THEMES = new Set(["newyear", "sakura", "imperial", "cyber"]);
+const VALID_CARD_SONGS = new Set(["happy_new_year", "auld_lang_syne", "new_year_carol", "harbor_nocturne"]);
+const cardDraft = {
+  style: "a",
+  theme: "newyear",
+  song: "happy_new_year",
+};
+const DEFAULT_PAGE_TITLE = document.title;
+let activeGreetingCard = null; // non-null when viewing/previewing a friend's shared Greeting Card
+let cardHintTimer = null;
+let cardUnsealing = false;
 
 // Exact 2027-01-01 00:00:00 Asia/Shanghai (UTC+8) epoch timestamp
 const TARGET_2027_SHANGHAI_MS = Date.parse("2027-01-01T00:00:00+08:00");
@@ -637,10 +684,14 @@ window.addEventListener("pointerdown", () => {
 }, { once: true });
 
 // --- Direct Interactive Night Sky: Click OR Drag to Conduct Fireworks! ---
+let lastSkyClickMs = 0;
 ui.skyCanvas.addEventListener("pointerdown", (ev) => {
   if (ev.button !== 0) return;
+  const now = performance.now();
+  if (now - lastSkyClickMs < 75) return;
+  lastSkyClickMs = now;
   isDraggingSky = true;
-  lastDragLaunchMs = performance.now();
+  lastDragLaunchMs = now;
   sky.launchAtPixel(ev.clientX, ev.clientY, { shape: armedShape });
   bumpHype(1);
 });
@@ -663,7 +714,29 @@ function setSpectatorVisual(enabled, { autoAmbient = true } = {}) {
   sky.setSpectatorMode(enabled && autoAmbient);
   document.body.classList.toggle("spectator-mode", enabled);
   ui.spectatorBtn.classList.toggle("active", enabled);
-  setResponsiveBtnLabel(ui.spectatorBtn, enabled ? "退出纯享" : "✨ 纯享", enabled ? "退出纯享" : "✨ 纯享");
+  const inCard = document.body.classList.contains("card-mode");
+  if (enabled) {
+    setResponsiveBtnLabel(ui.spectatorBtn, inCard ? "✨ 探索全部" : "退出纯享", inCard ? "✨ 探索" : "退出纯享");
+  } else {
+    setResponsiveBtnLabel(ui.spectatorBtn, "✨ 纯享", "✨ 纯享");
+  }
+}
+
+function exitGreetingCardMode() {
+  activeGreetingCard = null;
+  cardUnsealing = false;
+  if (cardHintTimer) {
+    clearTimeout(cardHintTimer);
+    cardHintTimer = null;
+  }
+  document.title = DEFAULT_PAGE_TITLE;
+  document.body.classList.remove("card-mode");
+  ui.cardEnvelope.classList.add("hidden");
+  ui.cardEnvelope.classList.remove("unsealing-bg");
+  ui.cardEnvelopeBox.classList.remove("unsealing");
+  ui.cardBanner.classList.add("hidden");
+  ui.cardSkyHint.classList.add("hidden");
+  ui.cardSkyHint.classList.remove("faded");
 }
 
 function stopGrandGala() {
@@ -1085,6 +1158,9 @@ ui.spectatorBtn.addEventListener("click", () => {
   if (next) {
     cancelLiveTbcDrama();
     ui.tbcTheaterCard.classList.add("hidden");
+  } else if (document.body.classList.contains("card-mode")) {
+    exitGreetingCardMode();
+    if (sky.galaActive) stopGrandGala();
   }
   setSpectatorVisual(next, { autoAmbient: !sky.galaActive });
   if (next && !sky.galaActive) {
@@ -1543,6 +1619,432 @@ ui.rtStaleBtn.addEventListener("click", async () => {
   await renderAll();
 });
 
+// --- 2027 Shareable Greeting Card Studio & Recipient Pure-Spectator Experience ---
+const MAX_CARD_PARAM_LEN = 2048;
+
+function sanitizeCardText(raw, maxLen) {
+  return String(raw || "")
+    .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
+function deriveCardSkyText(card) {
+  if (card.sky) return card.sky;
+  if (card.to) return `${card.to} 2027`.slice(0, 12);
+  const cleanMsg = card.msg.replace(/[，。！？、,.!?~～]+/g, " ").trim();
+  return (cleanMsg.slice(0, 10) || "2027 新年快乐").trim();
+}
+
+function buildGreetingCardUrl() {
+  const base = `${window.location.origin}${window.location.pathname}`;
+  const params = new URLSearchParams();
+  params.set("card", "1");
+  params.set("style", cardDraft.style);
+  const to = sanitizeCardText(ui.cardToInput.value, 16);
+  const from = sanitizeCardText(ui.cardFromInput.value, 16);
+  const msg = sanitizeCardText(ui.cardMsgInput.value, 60) || "2027 岁岁常欢愉，万事皆胜意！";
+  const skyText = sanitizeCardText(ui.cardSkyInput.value, 12);
+  if (to) params.set("to", to);
+  if (from) params.set("from", from);
+  params.set("msg", msg);
+  if (skyText) params.set("sky", skyText);
+  if (cardDraft.theme !== "newyear") params.set("theme", cardDraft.theme);
+  if (cardDraft.song !== "happy_new_year") params.set("song", cardDraft.song);
+  // Use URL hash fragment (#card=1&...) so Cloudflare serves bare "/" from 100% edge cache
+  // (immune to query-string cache-busting DoS) and names/blessings never touch server logs!
+  return `${base}#${params.toString()}`;
+}
+
+function readCardFromStudio() {
+  return {
+    style: VALID_CARD_STYLES.has(cardDraft.style) ? cardDraft.style : "a",
+    to: sanitizeCardText(ui.cardToInput.value, 16),
+    from: sanitizeCardText(ui.cardFromInput.value, 16),
+    msg: sanitizeCardText(ui.cardMsgInput.value, 60) || "2027 岁岁常欢愉，万事皆胜意！",
+    sky: sanitizeCardText(ui.cardSkyInput.value, 12),
+    theme: VALID_CARD_THEMES.has(cardDraft.theme) ? cardDraft.theme : "newyear",
+    song: VALID_CARD_SONGS.has(cardDraft.song) ? cardDraft.song : "happy_new_year",
+  };
+}
+
+function parseGreetingCardFromParams(params) {
+  const hasCardFlag = params.get("card") === "1" || params.has("to") || params.has("msg");
+  if (!hasCardFlag) return null;
+  const rawStyle = String(params.get("style") || "a").toLowerCase();
+  const rawTheme = String(params.get("theme") || "newyear").toLowerCase();
+  const rawSong = String(params.get("song") || "happy_new_year").toLowerCase();
+  return {
+    style: VALID_CARD_STYLES.has(rawStyle) ? rawStyle : "a",
+    to: sanitizeCardText(params.get("to"), 16),
+    from: sanitizeCardText(params.get("from"), 16),
+    msg: sanitizeCardText(params.get("msg"), 60) || "2027 岁岁常欢愉，万事皆胜意！",
+    sky: sanitizeCardText(params.get("sky"), 12),
+    theme: VALID_CARD_THEMES.has(rawTheme) ? rawTheme : "newyear",
+    song: VALID_CARD_SONGS.has(rawSong) ? rawSong : "happy_new_year",
+  };
+}
+
+function parseGreetingCardFromLocation() {
+  const rawHash = (window.location.hash || "").replace(/^#/, "");
+  if (rawHash && rawHash.length <= MAX_CARD_PARAM_LEN && /(?:^|&)(?:card=1|to=|msg=)/.test(rawHash)) {
+    const hashCard = parseGreetingCardFromParams(new URLSearchParams(rawHash));
+    if (hashCard) return hashCard;
+  }
+  const rawSearch = (window.location.search || "").replace(/^\?/, "");
+  if (rawSearch && rawSearch.length <= MAX_CARD_PARAM_LEN) {
+    return parseGreetingCardFromParams(new URLSearchParams(rawSearch));
+  }
+  return null;
+}
+
+async function computeCardPassCode(card) {
+  const material = `tbc.card.2027|${card.style}|${card.to}|${card.from}|${card.msg}`;
+  try {
+    if (window.crypto?.subtle) {
+      const buf = new TextEncoder().encode(material);
+      const digest = await window.crypto.subtle.digest("SHA-256", buf);
+      const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      return hex.slice(0, 6).toUpperCase();
+    }
+  } catch {
+    // Fallback deterministic hash if subtle crypto unavailable
+  }
+  let h = 2166136261;
+  for (let i = 0; i < material.length; i++) {
+    h ^= material.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(6, "0").slice(0, 6).toUpperCase();
+}
+
+function updateStudioMiniPreview() {
+  const card = readCardFromStudio();
+  const toDisplay = card.to || "挚友";
+  const fromDisplay = card.from || "你的朋友";
+  ui.cardLivePreview.className = `card-mini-preview card-style-${card.style}`;
+  if (card.style === "a") {
+    ui.miniPrevBadge.textContent = `✨ 来自 ${fromDisplay} 的 2027 焰火贺卡`;
+    ui.miniPrevStamp.textContent = "2027";
+    ui.miniPrevTo.textContent = `致 ${toDisplay}`;
+    ui.miniPrevMsg.textContent = `“${card.msg}”`;
+    ui.miniPrevFrom.textContent = "✨ 鎏金透玻璃 · 点亮即入纯享";
+  } else if (card.style === "b") {
+    ui.miniPrevBadge.textContent = "二〇二七 · 新春焰火函";
+    ui.miniPrevStamp.textContent = "🧧 火漆启封";
+    ui.miniPrevTo.textContent = `敬启：${toDisplay}`;
+    ui.miniPrevMsg.textContent = card.msg;
+    ui.miniPrevFrom.textContent = `—— ${fromDisplay} 敬贺`;
+  } else if (card.style === "c") {
+    ui.miniPrevBadge.textContent = "岁启 · 2027";
+    ui.miniPrevStamp.textContent = "新岁";
+    ui.miniPrevTo.textContent = `致 ${toDisplay} 见字如晤：`;
+    ui.miniPrevMsg.textContent = card.msg;
+    ui.miniPrevFrom.textContent = `${fromDisplay} · 寄于江畔星夜`;
+  } else {
+    ui.miniPrevBadge.textContent = "VIP PASS · 2027";
+    ui.miniPrevStamp.textContent = "TBC-PASS";
+    ui.miniPrevTo.textContent = `贵宾：${toDisplay}`;
+    ui.miniPrevMsg.textContent = `“${card.msg}”`;
+    ui.miniPrevFrom.textContent = `赠票人：${fromDisplay} · 纯享席位`;
+    computeCardPassCode(card).then((code) => {
+      if (cardDraft.style === "d") ui.miniPrevStamp.textContent = `TBC #${code}`;
+    });
+  }
+}
+
+function refreshCardLink() {
+  ui.cardLinkOutput.value = buildGreetingCardUrl();
+  updateStudioMiniPreview();
+}
+
+function openGreetingCardStudio({ fromCard = null } = {}) {
+  ui.galaPopover.classList.add("hidden");
+  ui.xrayDrawer.classList.add("hidden");
+  ui.wishPopover.classList.add("hidden");
+  if (fromCard) {
+    // Let the recipient forward to a NEW friend easily, or 1-tap reply back to the sender!
+    ui.cardToInput.value = "";
+    if (fromCard.to) ui.cardFromInput.value = sanitizeCardText(fromCard.to, 16);
+    if (fromCard.msg) ui.cardMsgInput.value = sanitizeCardText(fromCard.msg, 60);
+    cardDraft.style = VALID_CARD_STYLES.has(fromCard.style) ? fromCard.style : "a";
+    cardDraft.theme = VALID_CARD_THEMES.has(fromCard.theme) ? fromCard.theme : "newyear";
+    cardDraft.song = VALID_CARD_SONGS.has(fromCard.song) ? fromCard.song : "happy_new_year";
+    document.querySelectorAll("#cardStyleGroup .mini-pill").forEach((b) => {
+      b.classList.toggle("active", b.dataset.cardStyle === cardDraft.style);
+    });
+    document.querySelectorAll("#cardThemeGroup .mini-pill").forEach((b) => {
+      b.classList.toggle("active", b.dataset.cardTheme === cardDraft.theme);
+    });
+    document.querySelectorAll("#cardSongGroup .mini-pill").forEach((b) => {
+      b.classList.toggle("active", b.dataset.cardSong === cardDraft.song);
+    });
+    if (fromCard.from) {
+      ui.cardQuickReplyChip.textContent = `↩️ 回赠给 ${fromCard.from}`;
+      ui.cardQuickReplyChip.dataset.replyTo = fromCard.from;
+      ui.cardQuickReplyChip.classList.remove("hidden");
+    } else {
+      ui.cardQuickReplyChip.classList.add("hidden");
+    }
+  } else {
+    ui.cardQuickReplyChip.classList.add("hidden");
+  }
+  ui.cardShareBtn.classList.toggle("hidden", typeof navigator.share !== "function");
+  refreshCardLink();
+  ui.cardModal.classList.remove("hidden");
+}
+
+function enterGreetingCardRecipientMode(card) {
+  cancelLiveTbcDrama();
+  ui.tbcTheaterCard.classList.add("hidden");
+  ui.galaPopover.classList.add("hidden");
+  ui.xrayDrawer.classList.add("hidden");
+  ui.wishPopover.classList.add("hidden");
+  ui.cardModal.classList.add("hidden");
+  if (midnightState.active) exitMidnightCountdown();
+  if (sky.galaActive) stopGrandGala();
+
+  activeGreetingCard = card;
+  cardUnsealing = false;
+  document.body.classList.add("card-mode");
+  setSpectatorVisual(true, { autoAmbient: true });
+
+  const toDisplay = card.to || "挚友";
+  const fromDisplay = card.from || "你的朋友";
+  document.title = `💌 致 ${toDisplay} · 2027 跨年专属焰火贺卡`;
+  ui.cardEnvelope.classList.remove("unsealing-bg");
+  ui.cardEnvelopeBox.className = `card-shell card-style-${card.style}`;
+
+  if (card.style === "a") {
+    ui.envBadge.textContent = card.from ? `✨ 来自 ${fromDisplay} 的 2027 焰火贺卡` : "✨ 2027 跨年专属焰火贺卡";
+    ui.envTo.textContent = `致 ${toDisplay}`;
+    ui.envMsg.textContent = `“${card.msg}”`;
+    ui.cardUnsealBtn.textContent = "🎇 点亮我的 2027 专属焰火";
+  } else if (card.style === "b") {
+    ui.envBadge.textContent = "二〇二七 · 新春焰火函";
+    ui.envTo.textContent = `敬启：${toDisplay}`;
+    ui.envMsg.textContent = card.msg;
+    ui.envFrom.textContent = `—— ${fromDisplay} 敬贺`;
+    ui.cardUnsealBtn.textContent = "🔥 拆封点亮专属烟花";
+  } else if (card.style === "c") {
+    ui.envBadge.textContent = "岁启 · 2027";
+    ui.envStamp.textContent = "新岁";
+    ui.envTo.textContent = `致 ${toDisplay} 见字如晤：`;
+    ui.envMsg.textContent = card.msg;
+    ui.envFrom.textContent = `${fromDisplay} · 寄于江畔星夜`;
+    ui.cardUnsealBtn.textContent = "✨ 轻启夜空 · 共赏焰火";
+  } else {
+    ui.envBadge.textContent = "VIP PASS · 2027";
+    ui.envStamp.textContent = "TBC-PASS #2027";
+    ui.envTo.textContent = `贵宾：${toDisplay}`;
+    ui.envMsg.textContent = `“${card.msg}”`;
+    ui.envTicketFrom.textContent = fromDisplay;
+    ui.cardUnsealBtn.textContent = "🎟️ 检票入场 · 点亮专属焰火";
+    computeCardPassCode(card).then((code) => {
+      if (activeGreetingCard === card && card.style === "d") {
+        ui.envStamp.textContent = `TBC-PASS #${code}`;
+      }
+    });
+  }
+
+  ui.cardBanner.classList.add("hidden");
+  ui.cardSkyHint.classList.add("hidden");
+  ui.cardSkyHint.classList.remove("faded");
+  ui.cardEnvelope.classList.remove("hidden");
+
+  // Launch gentle welcoming background shells behind the envelope immediately
+  sky.playShowDSL({
+    delivery_mode: "pyrotechnics",
+    cues: [
+      { time: 0.12, x: 0.22, y: 0.26, shape: "chrysanthemum", colors: ["#fde68a", "#f6c453", "#ff6b9d"], particles: 320 },
+      { time: 0.65, x: 0.78, y: 0.24, shape: "willow", colors: ["#60a5fa", "#fde68a", "#38bdf8"], particles: 320 },
+    ],
+  }, { padIndex: 1 });
+}
+
+function unsealGreetingCardAndBloom() {
+  const card = activeGreetingCard;
+  if (!card || cardUnsealing) return;
+  cardUnsealing = true;
+  sound.unlockFromGesture();
+  sound.playNewYearFanfare();
+  sound.setScoreTheme(card.theme, 0.88);
+  sound.setSong(card.song);
+  document.querySelectorAll("#songGroup .mini-pill").forEach((b) => {
+    b.classList.toggle("active", b.dataset.song === card.song);
+  });
+
+  // Starlight unseal dissolution animation!
+  ui.cardEnvelopeBox.classList.add("unsealing");
+  ui.cardEnvelope.classList.add("unsealing-bg");
+
+  const skyText = deriveCardSkyText(card);
+  galaConfig.theme = card.theme;
+  ui.galaGreetingInput.value = skyText;
+  setSpectatorVisual(true, { autoAmbient: false });
+
+  // Immediate rising 3-barge grand opening salute + bespoke sky-writing greeting!
+  sky.clearScheduled();
+  sky.playShowDSL({
+    delivery_mode: "pyrotechnics",
+    cues: [
+      { time: 0.06, x: 0.18, y: 0.30, shape: "chrysanthemum", colors: ["#fde68a", "#f6c453", "#ff6b9d"], particles: 300 },
+      { time: 0.18, x: 0.82, y: 0.30, shape: "chrysanthemum", colors: ["#60a5fa", "#fde68a", "#38bdf8"], particles: 300 },
+      { time: 0.36, x: 0.50, y: 0.24, shape: "text", text: skyText, colors: ["#fde68a", "#f6c453", "#ff6b9d"], particles: 580 },
+      { time: 0.72, x: 0.24, y: 0.27, shape: "willow", colors: ["#f6c453", "#fde68a", "#d97706"], particles: 360 },
+      { time: 0.86, x: 0.76, y: 0.27, shape: "willow", colors: ["#f6c453", "#fde68a", "#d97706"], particles: 360 },
+      { time: 1.35, x: 0.34, y: 0.23, shape: "heart", colors: ["#ff6b9d", "#fde68a"], particles: 320 },
+      { time: 1.50, x: 0.66, y: 0.23, shape: "star", colors: ["#60a5fa", "#fde68a"], particles: 320 },
+    ],
+  }, { padIndex: 1 });
+
+  setTimeout(() => {
+    if (!activeGreetingCard || !document.body.classList.contains("card-mode")) return;
+    ui.cardEnvelope.classList.add("hidden");
+    ui.cardEnvelope.classList.remove("unsealing-bg");
+    ui.cardEnvelopeBox.classList.remove("unsealing");
+    cardUnsealing = false;
+
+    const toDisplay = card.to || "挚友";
+    const fromDisplay = card.from ? `— ${card.from}` : "2027 专属焰火贺卡";
+    ui.cardBannerMain.textContent = `💌 致 ${toDisplay} · ${card.msg}`;
+    ui.cardBannerSub.textContent = `${fromDisplay} · 纯享五乐章焰火汇演中（点击可重温贺卡）`;
+    ui.cardBanner.classList.remove("hidden");
+
+    ui.cardSkyHint.classList.remove("hidden", "faded");
+    if (cardHintTimer) clearTimeout(cardHintTimer);
+    cardHintTimer = setTimeout(() => ui.cardSkyHint.classList.add("faded"), 8500);
+  }, 540);
+
+  // Seamlessly continue into the choreographed 5-movement Pure Spectator Gala!
+  setTimeout(() => {
+    if (!activeGreetingCard || !document.body.classList.contains("card-mode")) return;
+    sky.startGala({
+      theme: card.theme,
+      greeting: skyText,
+      intensity: "grand",
+      loop: true,
+      onStage: () => {},
+      onPlugin: (kind) => {
+        const code = kind === "snow" ? SAMPLE_SNOWFLAKE_PLUGIN_JS : SAMPLE_VORTEX_PLUGIN_JS;
+        sandbox.launch(code, { width: sky.width, height: sky.height });
+      },
+    });
+  }, 2600);
+}
+
+ui.cardOpenBtn.addEventListener("click", () => openGreetingCardStudio());
+ui.cardReplyBtn.addEventListener("click", () => {
+  openGreetingCardStudio({ fromCard: activeGreetingCard });
+});
+ui.cardQuickReplyChip.addEventListener("click", () => {
+  const target = ui.cardQuickReplyChip.dataset.replyTo || "";
+  if (target) {
+    ui.cardToInput.value = sanitizeCardText(target, 16);
+    refreshCardLink();
+  }
+});
+window.addEventListener("hashchange", () => {
+  const card = parseGreetingCardFromLocation();
+  if (card) enterGreetingCardRecipientMode(card);
+});
+ui.cardBanner.addEventListener("click", () => {
+  if (!activeGreetingCard) return;
+  ui.cardBanner.classList.add("hidden");
+  ui.cardEnvelope.classList.remove("hidden", "unsealing-bg");
+  ui.cardEnvelopeBox.classList.remove("unsealing");
+});
+ui.closeCardModalBtn.addEventListener("click", () => ui.cardModal.classList.add("hidden"));
+ui.cardUnsealBtn.addEventListener("click", unsealGreetingCardAndBloom);
+ui.cardWaxSealBtn.addEventListener("click", unsealGreetingCardAndBloom);
+ui.cardSkipExploreBtn.addEventListener("click", () => {
+  exitGreetingCardMode();
+  setSpectatorVisual(false, { autoAmbient: false });
+  showToast("✨ 已退出纯享模式，欢迎自由探索 2027 零点焰火与 TBC 剧场！");
+});
+
+document.querySelectorAll("#cardStyleGroup .mini-pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    cardDraft.style = btn.dataset.cardStyle;
+    document.querySelectorAll("#cardStyleGroup .mini-pill").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    refreshCardLink();
+  });
+});
+document.querySelectorAll("#cardThemeGroup .mini-pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    cardDraft.theme = btn.dataset.cardTheme;
+    document.querySelectorAll("#cardThemeGroup .mini-pill").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    refreshCardLink();
+  });
+});
+document.querySelectorAll("#cardSongGroup .mini-pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    cardDraft.song = btn.dataset.cardSong;
+    document.querySelectorAll("#cardSongGroup .mini-pill").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    refreshCardLink();
+  });
+});
+document.querySelectorAll("#cardPresetGroup .preset-chip").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    ui.cardMsgInput.value = btn.dataset.preset || "";
+    ui.cardMsgInput.focus();
+    refreshCardLink();
+  });
+});
+for (const inp of [ui.cardToInput, ui.cardFromInput, ui.cardMsgInput, ui.cardSkyInput]) {
+  inp.addEventListener("input", refreshCardLink);
+}
+
+ui.cardCopyBtn.addEventListener("click", async () => {
+  const url = buildGreetingCardUrl();
+  ui.cardLinkOutput.value = url;
+  const to = sanitizeCardText(ui.cardToInput.value, 16);
+  const shareText = to
+    ? `🎆 送给「${to}」的 2027 专属跨年焰火贺卡，点开即赏：\n${url}`
+    : `🎆 送你一份 2027 专属跨年焰火贺卡，点开即赏：\n${url}`;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareText);
+      ui.cardCopyBtn.textContent = "✅ 已复制！直接去微信粘贴转发";
+      setTimeout(() => { ui.cardCopyBtn.textContent = "📋 复制贺卡文案与链接"; }, 2800);
+      showToast("💌 贺卡文案与专属链接已复制！直接发给微信/好友即可~", 4500);
+      return;
+    }
+  } catch {
+    // Fallback to selecting link input
+  }
+  ui.cardLinkOutput.focus();
+  ui.cardLinkOutput.select();
+  ui.cardCopyBtn.textContent = "✅ 链接已选中，请复制转发";
+  setTimeout(() => { ui.cardCopyBtn.textContent = "📋 复制贺卡文案与链接"; }, 2800);
+  showToast("💌 已为你选中专属贺卡链接，请直接复制转发给朋友！", 4500);
+});
+
+ui.cardShareBtn.addEventListener("click", async () => {
+  if (typeof navigator.share !== "function") return;
+  const url = buildGreetingCardUrl();
+  const to = sanitizeCardText(ui.cardToInput.value, 16);
+  const msg = sanitizeCardText(ui.cardMsgInput.value, 60) || "2027 新年快乐！";
+  try {
+    await navigator.share({
+      title: to ? `致 ${to} · 2027 跨年专属焰火贺卡` : "2027 跨年专属焰火贺卡",
+      text: `🎆 ${msg}`,
+      url,
+    });
+  } catch {
+    // User cancelled native share sheet
+  }
+});
+
+ui.cardPreviewBtn.addEventListener("click", () => {
+  const card = readCardFromStudio();
+  enterGreetingCardRecipientMode(card);
+});
+
 // --- 2027 Report Card Modal ---
 ui.reportBtn.addEventListener("click", async () => {
   const chain = await session.verifyDecisionChain();
@@ -1590,6 +2092,12 @@ ui.celebrateBtn.addEventListener("click", () => {
       enterMidnightCountdown();
     }
   }, 500);
+
+  const sharedCard = parseGreetingCardFromLocation();
+  if (sharedCard) {
+    enterGreetingCardRecipientMode(sharedCard);
+    return;
+  }
 
   const params = new URLSearchParams(window.location.search);
   const simSec = Number(params.get("simulate_midnight"));
