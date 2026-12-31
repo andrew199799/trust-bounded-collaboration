@@ -14,12 +14,9 @@ const session = new ShowrunnerSession();
 const ui = {
   skyCanvas: document.getElementById("skyCanvas"),
   clockDisplay: document.getElementById("clockDisplay"),
+  clockLabel: document.getElementById("clockLabel"),
   actDots: document.getElementById("actDots"),
   windPill: document.getElementById("windPill"),
-  hypeValue: document.getElementById("hypeValue"),
-  budgetDisplay: document.getElementById("budgetDisplay"),
-  blockedWrap: document.getElementById("blockedWrap"),
-  blockedDisplay: document.getElementById("blockedDisplay"),
   galaCaption: document.getElementById("galaCaption"),
   countdownModeBtn: document.getElementById("countdownModeBtn"),
   galaToggleBtn: document.getElementById("galaToggleBtn"),
@@ -240,7 +237,6 @@ function logEvent(text) {
 
 function bumpHype(delta, cheerText = null) {
   hype = Math.max(20, Math.min(100, hype + delta));
-  ui.hypeValue.textContent = `${hype}%`;
   if (cheerText) {
     sky.spawnDanmaku(cheerText);
   } else if (delta > 0 && Math.random() > 0.35) {
@@ -535,24 +531,29 @@ function updatePadsAndWind() {
     : Boolean(act2 && act2.acceptanceVersion > 0 && act2.status !== "PUBLISHED");
   sky.setWindLevel(dramaWindOverride !== null ? dramaWindOverride : (windAlert ? 7 : 2));
   if (windAlert) {
-    ui.windPill.textContent = "💨 江面7级横风·禁实弹";
-    ui.windPill.className = "whisper-item gale";
+    ui.windPill.textContent = "💨 突发 7 级横风 · 禁放高空实弹";
+    ui.windPill.classList.remove("hidden");
   } else {
-    ui.windPill.textContent = "🍃 江风2级";
-    ui.windPill.className = "whisper-item";
+    ui.windPill.classList.add("hidden");
   }
   sky.setPadState(0, act3?.status === "PUBLISHED" ? "firing" : "ready");
   sky.setPadState(1, mainUncertain ? "uncertain" : windAlert ? "locked" : "ready");
   sky.setPadState(2, "ready");
 }
 
+function updateLiveHeaderCountdown() {
+  const remainingMs = TARGET_2027_SHANGHAI_MS - Date.now();
+  if (remainingMs > 0) {
+    ui.clockDisplay.textContent = formatDurationClock(remainingMs / 1000);
+    if (ui.clockLabel) ui.clockLabel.textContent = "距 2027 元旦 · 北京时间";
+  } else {
+    ui.clockDisplay.textContent = "2027 新年快乐";
+    if (ui.clockLabel) ui.clockLabel.textContent = `北京时间 ${formatShanghaiClock(Date.now()).slice(11)}`;
+  }
+}
+
 async function updateHud() {
-  const clockMap = { act1: "23:55:00", act2: "23:57:10", act3: "23:58:30", act4: "23:59:55" };
-  const act4Done = session.getTask("act4")?.status === "PUBLISHED";
-  ui.clockDisplay.textContent = act4Done ? "00:00:00" : (clockMap[activeTaskId] || "23:56:20");
-  ui.budgetDisplay.textContent = `¥${session.remainingBudget.toLocaleString()}`;
-  ui.blockedDisplay.textContent = String(session.incidentsBlocked);
-  ui.blockedWrap.classList.toggle("hidden", session.incidentsBlocked === 0);
+  updateLiveHeaderCountdown();
   const chain = await session.verifyDecisionChain();
   ui.chainDisplay.textContent = chain.valid ? `VALID (${chain.checked})` : `BROKEN (${chain.broken_id})`;
   ui.modeDisplay.textContent = session.mode === "local_python_tbc" ? "Local Python TBC" : "Cloudflare Static TBC";
@@ -987,6 +988,11 @@ function exitMidnightCountdown() {
   setResponsiveBtnLabel(ui.countdownModeBtn, "⏳ 跨年倒计时", "⏳ 倒计时");
   ui.midnightOverlay.classList.add("hidden");
 }
+
+ui.clockDisplay.addEventListener("click", () => {
+  sound.unlockFromGesture();
+  if (!midnightState.active) enterMidnightCountdown();
+});
 
 ui.countdownModeBtn.addEventListener("click", () => {
   sound.unlockFromGesture();
@@ -2080,6 +2086,10 @@ ui.celebrateBtn.addEventListener("click", () => {
   ui.pluginCodeInput.value = SAMPLE_VORTEX_PLUGIN_JS;
   logEvent(`Midnight Showrunner 2027 booted (${session.mode}, ${sky.rendererBackend}).`);
   await renderAll();
+
+  // Keep the top-center real-time 2027 New Year countdown ticking every second!
+  updateLiveHeaderCountdown();
+  setInterval(updateLiveHeaderCountdown, 1000);
 
   // Automatic real-world Asia/Shanghai (UTC+8) midnight trigger: if left open tomorrow night,
   // automatically transitions into the 12-chime full-screen countdown at 23:59:45!
